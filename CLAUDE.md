@@ -72,6 +72,33 @@ More owner preferences we've learned:
   without checking first.
 - **Owner-facing docs live in `docs/`.** See "Session-end ritual" below.
 
+## Writing articles (owner's method — follow every time)
+Articles are written here, imported into MMM BLADE SEO (Articles → Import an article) and published
+to `/blog` by the owner. The method the owner signed off on (29 Nov 2026):
+
+1. **Pick topics from evidence.** Start from what people already search for (MMM BLADE SEO → Results,
+   i.e. Google Search Console: "Searches you could write about", "Close to page 1") or from the morning
+   news check. Say which search or story the article targets.
+2. **Check every fact on the source before writing.** Prefer the original (company results, regulator,
+   the JSE, Stats SA) over reports of it; note the date of each figure. Prices from the CoinGecko and
+   Yahoo Finance chart APIs, timestamped in SAST; percentages we compute are labelled "our calculation".
+   If two sources disagree, say so or pick one dated source — never blend them.
+3. **Never get around a site that blocks automated reading** (no stealth browsers, no workarounds). Use
+   another reliable source, and list those links for the owner to open and confirm before publishing.
+4. **Run the full llm-council** (5 advisors → anonymous peer review → chairman), every time.
+5. **Write in the import format:** title; Meta title / Meta description (150–160) / Keyword / Topic /
+   Slug lines; `## Key takeaways`; answer-first sections ("**Short answer: …**"); `## Frequently asked
+   questions` (always include "Should I buy…?" answered with "we can't tell you"); `## Sources`;
+   `## Facebook post`. Every claim has a clickable source beside it. Plain English, jargon explained in
+   one line. Educational only: no buy/sell advice, price targets, support/floor talk or predictions;
+   causes are attributed ("reports linked it to…"). Figures that go out of date sit in a dated box.
+   Never mention AI or AI drafting in the article or the post.
+6. **Check before handing over:** parse it with MMM BLADE SEO's importer, check meta lengths, scan for
+   advice words and AI mentions, cut any sentence without a source.
+7. **Hand over:** the article in one ```text block (the owner taps Copy; copying from a file preview
+   loses the `#`s), what the council changed, and the list of links he must open himself.
+   The owner reviews and publishes; we never publish or post for him.
+
 ## Session-end ritual — keep the docs in sync
 At the end of every session, update the two owner-facing docs so they reflect what shipped:
 

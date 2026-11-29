@@ -109,6 +109,18 @@ Say any of these at the start of a session and I'll follow them all day:
 
 ---
 
+## 11. Writing an article (our method)
+
+- *"**Write the [topic] article**"* — e.g. *"write the JSE article"*. Add the points you want covered; I'll keep them and add the rest.
+- I pick from evidence: what people already search for (MMM BLADE SEO → **Results**) or today's news.
+- Every fact is checked on its source first, with dates. Our own sums say "our calculation".
+- If a site blocks automated reading, I **don't** get around it: I use another reliable source and give you a short list of links to open and confirm.
+- The **council** runs every time (5 advisors, peer review, chairman).
+- You get the article in a box with a **Copy** button → MMM BLADE SEO → Articles → **Import an article** → paste → **Publish to my site**.
+- Rules I always follow: a source beside every claim, plain English, educational only, no AI mentions.
+
+---
+
 ## Things that don't work well
 
 - **Vague asks with no examples.** *"Make it better."* → I'll ask what "better" means. Send a screenshot, name a site you like, or point to the specific bit.
@@ -125,6 +137,7 @@ Say any of these at the start of a session and I'll follow them all day:
 - **"Don't deploy yet"** → keep it on the feature branch.
 - **"Go deeper"** / **"Just do it"** → adjust explanation depth.
 - **"Show me"** → screenshot, mockup, or dry-run before I commit.
+- **"Write the … article"** → the article method in section 11.
 
 ---
 

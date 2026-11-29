@@ -174,11 +174,21 @@ async function renderPdf(html, outPath) {
 // ── main ────────────────────────────────────────────────────────────────────
 // Only the briefer is regenerated here — its content changes every session.
 // The prompts cheat sheet is stable; its PDF stays checked in as-is until we
-// materially edit the guide (rare). If you need to rebuild it, add a section
-// below and run this script.
+// materially edit the guide (rare). To rebuild it, run with --prompts.
 const briefer = parseMarkdown(readFileSync(path.join(HERE, 'briefer.md'), 'utf8'));
 await renderPdf(
   buildHTML({ ...briefer, footerStamp:'Mzansi Money Matters · Project briefer' }),
   path.join(HERE, 'mzansi-briefer.pdf'),
 );
 console.log('✓ docs/mzansi-briefer.pdf');
+
+// The prompts cheat sheet: rebuilt only when asked (`node docs/render-pdfs.mjs --prompts`),
+// after a real change to how we work together.
+if (process.argv.includes('--prompts')) {
+  const prompts = parseMarkdown(readFileSync(path.join(HERE, 'prompts.md'), 'utf8'));
+  await renderPdf(
+    buildHTML({ ...prompts, footerStamp:'Mzansi Money Matters · Prompt guide' }),
+    path.join(HERE, 'mzansi-prompt-guide.pdf'),
+  );
+  console.log('✓ docs/mzansi-prompt-guide.pdf');
+}
