@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { C, SERIF, MONO, SANS } from "../theme";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -59,6 +60,25 @@ export default function JSEPage() {
 
       {/* body */}
       <section className="mc-pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 28px 60px" }}>
+
+        {/* guide card: sends beginners to the plain-English JSE explainer on the blog */}
+        <div style={{ background: C.paper, border: `1px solid ${C.rule}`, borderLeft: `4px solid ${C.orange}`, borderRadius: 10, padding: "18px 20px", marginBottom: 32, maxWidth: 720 }}>
+          <div style={{ fontFamily: MONO, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: C.orange, marginBottom: 4 }}>
+            Plain-English guide
+          </div>
+          <h2 style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 700, color: C.ink, marginBottom: 6 }}>
+            The JSE explained
+          </h2>
+          <p style={{ fontFamily: SANS, fontSize: 14, color: C.muted, lineHeight: 1.6, marginBottom: 14 }}>
+            When it started, why it's Africa's biggest exchange, the All Share vs the Top 40, and who runs it.
+          </p>
+          <Link
+            to="/blog/jse-explained-all-share-top-40"
+            style={{ display: "inline-block", fontFamily: SANS, fontSize: 13, fontWeight: 700, background: C.orange, color: "#FFFFFF", padding: "10px 16px", borderRadius: 8, textDecoration: "none" }}
+          >
+            Read the guide →
+          </Link>
+        </div>
 
         {/* hero: JSE All Share advanced chart */}
         <div style={{ marginBottom: 32 }}>
