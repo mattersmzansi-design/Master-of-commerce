@@ -147,7 +147,7 @@ export function articleMarkup(a) {
 <div style="${box};padding-top:28px;padding-bottom:40px">${takeaways}${toc}
 <article style="font-family:Lora,Georgia,serif;font-size:16.5px;line-height:1.75">${a.html}${faq}${sources}</article>
 ${a.author?.bio ? `<p><b>${esc(a.author.name)}</b>: ${esc(a.author.bio)}</p>` : ""}
-<p><em>Educational content only, not financial advice.</em></p>${related}</div></div>`;
+${a.topic === "Tribute" ? "" : "<p><em>Educational content only, not financial advice.</em></p>"}${related}</div></div>`;
 }
 
 export function listMarkup(articles) {

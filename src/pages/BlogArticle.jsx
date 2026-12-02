@@ -132,9 +132,12 @@ export default function BlogArticle() {
                   <b style={{ color: C.ink }}>{a.author.name}</b>: {a.author.bio}
                 </p>
               )}
-              <p style={{ marginTop: 18, fontFamily: SANS, fontSize: 12, color: C.muted, fontStyle: "italic" }}>
-                Educational content only, not financial advice. See our <Link to="/legal#disclaimer" style={{ color: C.blue }}>disclaimer</Link>.
-              </p>
+              {/* Tributes (topic "Tribute") are not market content, so they carry no financial-advice line. */}
+              {a.topic !== "Tribute" && (
+                <p style={{ marginTop: 18, fontFamily: SANS, fontSize: 12, color: C.muted, fontStyle: "italic" }}>
+                  Educational content only, not financial advice. See our <Link to="/legal#disclaimer" style={{ color: C.blue }}>disclaimer</Link>.
+                </p>
+              )}
 
               <MoreOnTopic related={a.related} className="mc-blog-more-sm" />
             </article>
