@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/blog/sp-upgrade-south-africa-november-2026",
+      "destination": "/blog/sp-upgrade-south-africa-november-2026-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bitcoin-falls-below-60000-what-drove-it",
+      "destination": "/blog/bitcoin-falls-below-60000-what-drove-it-2",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/blog",
