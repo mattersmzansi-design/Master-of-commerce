@@ -28,10 +28,12 @@ const MAX_DRAFTS_PER_RUN = parseInt(process.env.NEWS_MAX_DRAFTS_PER_RUN || "3", 
 export default async function handler(req, res) {
   // Auth: Vercel cron sends a bearer header with CRON_SECRET. Also allow a
   // ?secret= query param so you can trigger it manually from a browser.
+  // No secret set means nobody gets in: an open door here lets strangers spend the AI credit.
   const secret = process.env.CRON_SECRET;
   const auth = req.headers.authorization || "";
   const qsec = new URL(req.url, "http://x").searchParams.get("secret");
-  if (secret && auth !== `Bearer ${secret}` && qsec !== secret) {
+  if (!secret || (auth !== `Bearer ${secret}` && qsec !== secret)) {
+    if (!secret) console.error("news-pipeline: CRON_SECRET isn't set in Vercel, so the pipeline is locked and can't run.");
     res.statusCode = 401;
     res.end("unauthorized");
     return;

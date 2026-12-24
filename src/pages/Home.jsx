@@ -96,7 +96,7 @@ export default function Home() {
       <section className="mc-pad" style={{ maxWidth:1200, margin:"0 auto", padding:"36px 28px", borderBottom:`1px solid ${C.rule}` }}>
         <div className="mc-collapse" style={{ display:"grid", gridTemplateColumns:"1.4fr 1fr", gap:28, alignItems:"start" }}>
           <div style={{ minWidth:0 }}>
-            <SectionHead title="Shares to watch" link="/nyse" />
+            <SectionHead title="Share prices" link="/nyse" />
             <TradingViewWidget kind="market-quotes" height={560}
               config={{ symbolsGroups:[{ name:"SA companies in New York (US$)", symbols:SA_IN_NEW_YORK }, { name:"US shares (US$)", symbols:US_SHARES.slice(0,6) }], showSymbolLogo:true }} />
           </div>

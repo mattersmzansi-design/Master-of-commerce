@@ -32,7 +32,7 @@ const ROUTES = [
     preview: `
       <h1>Mzansi Money Matters</h1>
       <p>Plain-English articles on South African and global markets, the latest business headlines, and live prices for the S&amp;P 500, Nasdaq 100, rand, gold, Brent oil, Bitcoin and Ethereum.</p>
-      <h2>Shares to watch</h2>
+      <h2>Share prices</h2>
       <p>South African companies that trade in New York, and the biggest US shares.</p>
       <h2>Coming up</h2>
       <p>This week's inflation, interest rate, jobs and GDP releases.</p>

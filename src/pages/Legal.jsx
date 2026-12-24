@@ -5,7 +5,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
 
-const EFFECTIVE_DATE = "15 August 2026";
+const EFFECTIVE_DATE = "24 December 2026";
 const CONTACT = "info@mzansimoneymatters.co.za";
 
 // Section wrapper — matches the rest of the site's editorial look.
@@ -115,7 +115,7 @@ export default function LegalPage() {
           </P>
           <H3>Data accuracy &amp; timeliness</H3>
           <P>
-            Prices, charts, odds and calendar events shown on this site are sourced from third parties (including Alpha Vantage, CoinGecko, TradingView, Polymarket and Marketaux) and may be delayed, cached, incorrect, or unavailable. We make no warranty that anything shown is accurate, current or complete. Do not rely on it for real-money decisions.
+            Prices, charts, odds and calendar events shown on this site are sourced from third parties (including CoinGecko, TradingView, Polymarket and Marketaux) and may be delayed, cached, incorrect, or unavailable. We make no warranty that anything shown is accurate, current or complete. Do not rely on it for real-money decisions.
           </P>
           <H3>Third-party embeds &amp; links</H3>
           <P>
@@ -195,7 +195,7 @@ export default function LegalPage() {
           </UL>
           <H3>Third-party embeds</H3>
           <P>
-            Some pages embed live widgets from TradingView (market charts) and pull data from Polymarket, Alpha Vantage, CoinGecko, Marketaux and Supabase. These providers may set their own cookies or log your visit under their own privacy policies. Follow the links on their sites for details.
+            Some pages embed live widgets from TradingView (market charts) and pull data from Polymarket, CoinGecko and Marketaux. These providers may set their own cookies or log your visit under their own privacy policies. Follow the links on their sites for details.
           </P>
           <H3>Your POPIA rights</H3>
           <P>

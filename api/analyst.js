@@ -1,3 +1,4 @@
+/* global process */
 // Vercel serverless function — the "AI Analyst" endpoint.
 //
 // Flow:
@@ -132,6 +133,13 @@ function extractJson(text) {
 // ── handler ─────────────────────────────────────────────────────────────────
 
 export default async function handler(req, res) {
+  // The page is off the site (vercel.json sends /analyst home). Keep the endpoint off too: each call
+  // spends Anthropic credit and anyone can make one. Limit calls per visitor before turning it back on.
+  if (process.env.ANALYST_ENABLED !== "true") {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(404).json({ error: "The AI Analyst is switched off." });
+    return;
+  }
   const raw = (req.query.symbol || "").toString();
   if (!raw.trim()) {
     res.status(400).json({ error: "Please pass ?symbol=<ticker>" });
