@@ -1,5 +1,5 @@
-// Everything the header search can find: the site's pages, plus the articles and
-// Substack posts that App.jsx adds once they load.
+// Everything the header search can find: the site's pages, plus the articles
+// that App.jsx adds once they load.
 // Each entry: { title, subtitle, path, kind }; kind is the tag on the result row.
 
 const PAGES = [
@@ -13,7 +13,7 @@ const PAGES = [
   { title:"Economic Calendar",  subtitle:"Inflation, interest rates, jobs and GDP release dates", path:"/calendar",    kind:"Page" },
 ];
 
-let extras = []; // populated at runtime by dynamic sources (Substack, live news, …)
+let extras = []; // populated at runtime by dynamic sources (our articles)
 
 // Merge a batch of runtime items into the searchable set. Call this once at
 // app start for each async source (see App.jsx). Deduped by title+path so

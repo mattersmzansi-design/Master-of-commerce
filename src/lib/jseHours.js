@@ -4,7 +4,7 @@
 // Hours: 09:00 to 17:00 South African time on weekdays, closed on public holidays (EasyEquities, FNB).
 // Holidays: the Public Holidays Act's list; one that falls on a Sunday moves to the Monday (gov.za).
 // 24 and 31 December are shorter days, but we have no reliable source for the closing time, so on
-// those days the page says "shorter day" and sends people to the JSE's calendar. Never guess a time.
+// those days the page says "shorter day" and sends people to the JSE's website. Never guess a time.
 
 export const OPEN_MIN = 9 * 60;
 export const CLOSE_MIN = 17 * 60;

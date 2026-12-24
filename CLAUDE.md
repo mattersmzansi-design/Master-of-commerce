@@ -67,7 +67,8 @@ More owner preferences we've learned:
 - **Send a screenshot with anything visual.** Verify UI changes with a real screenshot
   (Playwright) before reporting done — type-checks and tests don't confirm the UI works.
 - **Full-bleed masthead.** The current header (`src/components/Nav.jsx`) is deliberately
-  full-bleed (no container gutters) with badge in the left corner and Subscribe in the right —
+  full-bleed (no container gutters) with badge in the left corner and Search in the right (it was Subscribe
+  until the owner dropped Substack on 24 Dec 2026: don't bring back Substack or a newsletter) —
   the owner asked for this explicitly. Do not re-introduce a centred `max-width:1200` on it
   without checking first.
 - **Owner-facing docs live in `docs/`.** See "Session-end ritual" below.

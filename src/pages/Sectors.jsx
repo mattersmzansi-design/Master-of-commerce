@@ -329,7 +329,7 @@ export default function SectorsPage() {
               No sector reports yet
             </div>
             <div style={{ fontFamily: SANS, fontSize: 13.5, color: C.muted, lineHeight: 1.6, maxWidth: 420, margin: "0 auto" }}>
-              The weekly rundown lands here every Monday. Check back soon, or subscribe on the Substack to get notified.
+              The weekly rundown lands here every Monday. Check back soon.
             </div>
           </div>
         )}

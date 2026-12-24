@@ -119,7 +119,7 @@ export default function LegalPage() {
           </P>
           <H3>Third-party embeds &amp; links</H3>
           <P>
-            When you click through to Polymarket, Substack, TradingView or any other external site, you leave Mzansi Money Matters and are subject to <em>their</em> terms and privacy policies. We don't control what those platforms show you, or the outcome of anything you do on them.
+            When you click through to Polymarket, TradingView or any other external site, you leave Mzansi Money Matters and are subject to <em>their</em> terms and privacy policies. We don't control what those platforms show you, or the outcome of anything you do on them.
           </P>
           <H3>Your responsibility</H3>
           <P>
@@ -140,13 +140,12 @@ export default function LegalPage() {
           <UL>
             <LI>Read and share the site's content for personal, non-commercial purposes.</LI>
             <LI>Quote short excerpts with clear attribution and a link back to the source page.</LI>
-            <LI>Subscribe to the newsletter and receive editorial updates via Substack.</LI>
           </UL>
           <P>You may <strong>not</strong>:</P>
           <UL>
             <LI>Scrape, mirror, or systematically copy the site's content, data or code.</LI>
             <LI>Republish articles in full, in any medium, without written permission.</LI>
-            <LI>Use the site or its embedded services in a way that violates the terms of the underlying platforms (TradingView, Polymarket, Substack, etc.).</LI>
+            <LI>Use the site or its embedded services in a way that violates the terms of the underlying platforms (TradingView, Polymarket, etc.).</LI>
             <LI>Use the site for any illegal, fraudulent, or misleading purpose.</LI>
           </UL>
           <H3>Intellectual property</H3>
@@ -173,9 +172,6 @@ export default function LegalPage() {
           </P>
           <H3>What we collect</H3>
           <UL>
-            <LI>
-              <strong>Newsletter email addresses.</strong> If you sign up for our newsletter, the Subscribe button sends you to Substack's signup page — <em>your email is stored on Substack, not on our server</em>. See <a href="https://substack.com/privacy" target="_blank" rel="noopener noreferrer" style={{ color: C.blue }}>Substack's Privacy Policy</a> for how they handle it.
-            </LI>
             <LI>
               <strong>Anonymous usage analytics.</strong> We use Vercel Web Analytics and Vercel Speed Insights, which are <em>cookie-less</em> and don't identify you personally. They record page views, referrers, country-level location, browser type and page-load performance — none of which is tied to an identifiable individual. See <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: C.blue }}>Vercel's Privacy Policy</a>.
             </LI>
@@ -213,7 +209,7 @@ export default function LegalPage() {
           </P>
           <H3>Changes to this policy</H3>
           <P>
-            We may update this policy. The effective date at the top of this section reflects the latest version. Material changes will be flagged on the home page or via the newsletter.
+            We may update this policy. The effective date at the top of this section reflects the latest version. Material changes will be flagged on the home page.
           </P>
         </Section>
 

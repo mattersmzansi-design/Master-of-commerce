@@ -13,12 +13,11 @@ import Legal from "./pages/Legal";
 import Blog from "./pages/Blog";
 import BlogArticle from "./pages/BlogArticle";
 import NotFound from "./pages/NotFound";
-import { fetchSubstackPosts } from "./lib/substack.js";
 import { loadBlogList, longDate } from "./lib/blog.js";
 import { addToIndex } from "./lib/searchIndex.js";
 
 export default function App() {
-  // Add the site's own articles and Substack posts to search once, on app boot.
+  // Add the site's own articles to search once, on app boot.
   useEffect(() => {
     loadBlogList().then(articles => {
       addToIndex(articles.map(a => ({
@@ -28,14 +27,6 @@ export default function App() {
         kind:     "Article",
       })));
     }).catch(() => {});
-    fetchSubstackPosts().then(posts => {
-      addToIndex(posts.map(p => ({
-        title:    p.title,
-        subtitle: `Substack · ${p.author || "Ntokozo Cele"} · ${new Date(p.date).toLocaleDateString("en-ZA",{day:"numeric",month:"short"})}`,
-        path:     p.link,       // external Substack URL — the search handler treats http(s) links as new-tab
-        kind:     "Substack",
-      })));
-    });
   }, []);
 
   return (

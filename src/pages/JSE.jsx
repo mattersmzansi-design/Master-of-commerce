@@ -48,7 +48,7 @@ function TradingDay() {
           <span>09:00 opens</span>
           <span>{s.shortDay ? "closes early" : "17:00 closes"}</span>
         </div>
-        {s.shortDay && <p className="jse-sm" style={{ marginBottom: 6 }}><Out href={LINKS.calendar}>See today&apos;s hours on the JSE&apos;s calendar ↗</Out></p>}
+        {s.shortDay && <p className="jse-sm" style={{ marginBottom: 6 }}><Out href={LINKS.jse}>Check today&apos;s closing time on the JSE&apos;s website ↗</Out></p>}
         <p className="jse-sm"><Fact {...HOURS_NOTE} /></p>
       </div>
     </div>
