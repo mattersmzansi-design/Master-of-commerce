@@ -2,13 +2,10 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { C, SERIF, MONO, SANS } from "../theme";
 import { credit, loadHeadlines } from "../lib/headlines.js";
-import { fetchSubstackPosts, SUBSTACK_URL } from "../lib/substack.js";
 import { loadBlogList, longDate } from "../lib/blog.js";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
-
-const SUBSTACK_FRESH_DAYS = 60; // older posts don't belong on a news page
 
 const H2 = { fontFamily:SERIF, fontSize:22, fontWeight:700, color:C.ink, letterSpacing:"-.005em" };
 const MORE = { marginTop:20, fontFamily:SANS, fontSize:13, fontWeight:600, border:`1px solid ${C.rule}`, padding:"12px 28px", color:C.ink, background:C.paper };
@@ -17,7 +14,6 @@ const META = { fontFamily:SANS, fontSize:12, color:C.muted };
 export default function NewsPage() {
   const [wire,  setWire]  = useState([]);
   const [own,   setOwn]   = useState([]);
-  const [posts, setPosts] = useState([]);
   const [coins, setCoins] = useState([]);
   const [ready, setReady] = useState(false);
   const [topic, setTopic] = useState("All");
@@ -29,7 +25,6 @@ export default function NewsPage() {
       loadHeadlines().then(setWire),
       loadBlogList().then(setOwn),
     ]).then(() => setReady(true));
-    fetchSubstackPosts().then(all => setPosts(all.filter(p => Date.now() - new Date(p.date) < SUBSTACK_FRESH_DAYS * 86400000)));
     fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=4&page=1&sparkline=false&price_change_percentage=24h")
       .then(r => r.json()).then(d => Array.isArray(d) && setCoins(d)).catch(() => {});
   }, []);
@@ -61,21 +56,6 @@ export default function NewsPage() {
                   </a>
                 ))}
                 {!allWire && wire.length > 10 && <button onClick={() => setAllWire(true)} style={MORE}>Show more headlines</button>}
-              </div>
-            )}
-
-            {posts.length > 0 && (
-              <div style={{ marginBottom:36 }}>
-                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", borderBottom:`1px solid ${C.rule}`, paddingBottom:8 }}>
-                  <h2 style={H2}>From our newsletter</h2>
-                  <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" style={{ ...META, fontWeight:600, color:C.blue }}>All posts on Substack →</a>
-                </div>
-                {posts.slice(0,3).map(p => (
-                  <a key={p.link} href={p.link} target="_blank" rel="noopener noreferrer" style={{ display:"block", padding:"16px 0", borderBottom:`1px solid ${C.rule2}` }}>
-                    <h3 style={{ fontFamily:SERIF, fontSize:18, fontWeight:600, color:C.ink, lineHeight:1.3, marginBottom:6 }}>{p.title}</h3>
-                    <div style={META}>Substack · {longDate(p.date)}</div>
-                  </a>
-                ))}
               </div>
             )}
 

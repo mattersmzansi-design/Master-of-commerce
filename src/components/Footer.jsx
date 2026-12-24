@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { C, MONO, SANS } from "../theme";
 import { SOCIALS, CONTACT_EMAIL, SocialIcon } from "../lib/socials.jsx";
-import { SUBSTACK_URL } from "../lib/substack.js";
 
 // Every link below points to a real, working page — no placeholders.
 // If a section doesn't exist yet, it doesn't appear here.
@@ -18,7 +17,6 @@ const COLS = [
     { l:"Blog",               path:"/blog"        },
   ]},
   { title:"About", links:[
-    { l:"Newsletter", external: SUBSTACK_URL         },
     { l:"Contact",    external: `mailto:${CONTACT_EMAIL}` },
     { l:"Legal",      path: "/legal"                    },
   ]},

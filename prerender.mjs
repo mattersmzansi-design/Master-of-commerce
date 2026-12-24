@@ -106,7 +106,7 @@ const ROUTES = [
       <h2>Terms of Use</h2>
       <p>Permitted and prohibited use, intellectual property, limitation of liability and governing law (South Africa).</p>
       <h2>Privacy Policy (POPIA)</h2>
-      <p>What we collect (anonymous analytics, newsletter signups via Substack, emails you send us), what we don't (no cookies, no personally identifiable tracking), and your rights under POPIA — access, correction, deletion, objection and complaint to the Information Regulator.</p>
+      <p>What we collect (anonymous analytics, emails you send us), what we don't (no cookies, no personally identifiable tracking), and your rights under POPIA — access, correction, deletion, objection and complaint to the Information Regulator.</p>
     `,
   },
 ];

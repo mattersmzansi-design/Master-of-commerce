@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { C, SANS } from "../theme";
 import { search } from "../lib/searchIndex.js";
-import { SUBSTACK_SUBSCRIBE_URL } from "../lib/substack.js";
 import { SOCIALS, CONTACT_EMAIL, SocialIcon } from "../lib/socials.jsx";
 
 const BRAND_GRAD = "radial-gradient(130% 150% at 28% 28%, #FBC02D 0%, #F7941E 46%, #F24E01 100%)";
@@ -25,9 +24,6 @@ const SQUARE = {
   display:"inline-flex", alignItems:"center", justifyContent:"center",
 };
 
-// Subscriptions flow through Ntokozo's Substack — one list, one place to
-// write, one place to send from. Overrides the earlier FormSubmit relay.
-
 function BurgerIcon() {
   return (
     <svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true">
@@ -40,19 +36,10 @@ function BurgerIcon() {
   );
 }
 
-function MailIcon({ size = 23, stroke = "#fff" }) {
+function GlassIcon({ stroke = "#5A727C", size = 17 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="2.2"
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
-    </svg>
-  );
-}
-
-function GlassIcon({ stroke = "#5A727C" }) {
-  return (
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="2.2"
-      strokeLinecap="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="2.4"
+      strokeLinecap="round" aria-hidden="true" style={{ flexShrink:0 }}>
       <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
     </svg>
   );
@@ -102,29 +89,20 @@ export default function Nav() {
     else navigate(path);
   }
 
-  // Subscribe button = external link to Substack signup. Shared styles so
-  // the anchor looks identical to the previous <button>.
-  const subscribeProps = {
-    href: SUBSTACK_SUBSCRIBE_URL,
-    target: "_blank",
-    rel: "noopener noreferrer",
-    "aria-label": "Subscribe on Substack",
-  };
-
   return (
     <header style={{ background:C.paper, borderBottom:`2px solid ${C.ink}` }}>
-      {/* Mobile masthead — orange menu square · brand badge · orange subscribe square */}
+      {/* Mobile masthead — orange menu square · brand badge · orange search square */}
       <div className="mc-mob-only" style={{ padding:"13px 14px", alignItems:"stretch", gap:10 }}>
         <button aria-label="Open menu" aria-expanded={menuOpen} onClick={openMenu} style={SQUARE}>
           <BurgerIcon/>
         </button>
         <Badge fill/>
-        <a {...subscribeProps} style={SQUARE}>
-          <MailIcon/>
-        </a>
+        <button aria-label="Search" aria-expanded={searchOpen} onClick={openSearch} style={SQUARE}>
+          <GlassIcon stroke="#fff" size={22}/>
+        </button>
       </div>
 
-      {/* Desktop masthead — full-bleed, badge in the left corner, subscribe in the right */}
+      {/* Desktop masthead — full-bleed, badge in the left corner, search in the right */}
       <div className="mc-desk-only" style={{ padding:"14px 14px", alignItems:"center", gap:14 }}>
         <Badge/>
         <nav style={{ display:"flex", alignItems:"center", gap:15, marginLeft:2, flexShrink:0 }}>
@@ -140,32 +118,27 @@ export default function Nav() {
         </nav>
         <div style={{ flex:1 }} />
         <button aria-label="Search" aria-expanded={searchOpen} onClick={openSearch}
-          style={{ width:H, height:H, border:`1.5px solid ${C.rule}`, borderRadius:12, background:"#FBF6EF",
-            display:"inline-flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-          <GlassIcon/>
-        </button>
-        <a {...subscribeProps}
           style={{ height:H, background:C.orange, borderRadius:12, padding:"0 16px",
-            display:"inline-flex", alignItems:"center", gap:8, flexShrink:0, textDecoration:"none" }}>
-          <MailIcon size={19}/>
-          <span style={{ fontFamily:SANS, fontWeight:700, fontSize:13.5, color:"#fff", whiteSpace:"nowrap" }}>Subscribe</span>
-        </a>
+            display:"inline-flex", alignItems:"center", gap:8, flexShrink:0 }}>
+          <GlassIcon stroke="#fff" size={18}/>
+          <span style={{ fontFamily:SANS, fontWeight:700, fontSize:13.5, color:"#fff", whiteSpace:"nowrap" }}>Search</span>
+        </button>
       </div>
 
-      {/* Search panel — opens from the search icon on desktop */}
+      {/* Search panel — opens from the search button */}
       {searchOpen && (
         <div style={{ borderTop:`1px solid ${C.rule}`, background:C.paper }}>
           <div style={{ padding:"12px 14px", display:"flex", gap:8, alignItems:"center" }}>
-            <div style={{ flex:1, height:44, border:`1.5px solid ${C.rule}`, borderRadius:12, background:"#FBF6EF",
+            <div style={{ flex:1, minWidth:0, height:44, border:`1.5px solid ${C.rule}`, borderRadius:12, background:"#FBF6EF",
               display:"flex", alignItems:"center", gap:9, padding:"0 14px" }}>
               <GlassIcon/>
               <input autoFocus value={query} onChange={e => setQuery(e.target.value)}
                 placeholder="Search pages and articles…" aria-label="Search"
-                style={{ flex:1, height:"100%", border:"none", background:"transparent", outline:"none",
-                  fontFamily:SANS, fontSize:14, color:C.ink }} />
+                style={{ flex:1, minWidth:0, height:"100%", border:"none", background:"transparent", outline:"none",
+                  fontFamily:SANS, fontSize:16, /* smaller text makes iPhones zoom in */ color:C.ink }} />
             </div>
             <button onClick={() => { setSearchOpen(false); setQuery(""); }} aria-label="Close search"
-              style={{ height:44, padding:"0 14px", border:`1.5px solid ${C.rule}`, borderRadius:12,
+              style={{ flexShrink:0, height:44, padding:"0 14px", border:`1.5px solid ${C.rule}`, borderRadius:12,
                 background:"#fff", fontFamily:SANS, fontWeight:600, fontSize:13, color:C.muted }}>
               Close
             </button>

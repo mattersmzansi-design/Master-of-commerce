@@ -7,7 +7,7 @@ import PageMeta from "../components/PageMeta";
 import { loadBlogList, longDate } from "../lib/blog.js";
 
 // The blog's front page: every published article, newest first. Same header and card style as
-// the News page's newsletter cards.
+// the News page's cards.
 
 export default function Blog() {
   const [state, setState] = useState({ status: "loading", articles: [] });

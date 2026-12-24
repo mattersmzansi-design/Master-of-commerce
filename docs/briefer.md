@@ -10,10 +10,8 @@
 
 ## Live & working
 
-- **New masthead — mobile & desktop** — Full-bleed bar with the brand badge (logo + MZANSI MONEY MATTERS + cyan tagline), menu on the left, ✉ Subscribe on the right. Same design language across phone and laptop.
-- **Site-wide search (desktop)** — Finds the site's pages, every published article and Substack posts.
-- **Substack integration** — Ntokozo's latest 3 posts pull from `ntokozocele.substack.com/feed` (via a Vercel serverless function) and show as a "Ntokozo's take" section on the News page, brand-styled, click-through to Substack. Substack posts also appear in site-wide search tagged "SUBSTACK".
-- **Newsletter signup via Substack** — The ✉ Subscribe button on both mobile and desktop links straight to Ntokozo's Substack signup. One list, one place to write from, one place to send campaigns.
+- **Masthead, phone & desktop** — Full-bleed bar with the brand badge, menu on the left (phone) and an orange Search button on the right.
+- **Site-wide search (phone & desktop)** — Finds the site's pages and every published article.
 - **Socials + contact** — Instagram, X and Facebook icons in the footer + mobile burger menu, plus the `info@mzansimoneymatters.co.za` email as an orange button. Handles live in one file (`src/lib/socials.jsx`) so adding TikTok / LinkedIn / YouTube / WhatsApp later is a one-line edit.
 - **Real market data** — TradingView widgets for the S&P 500, Nasdaq 100, rand, gold, Brent oil, big US shares, US gainers and losers, and South African companies that trade in New York. No JSE share prices: TradingView doesn't allow them on other websites.
 - **Live crypto data** — CoinGecko powers the Crypto page — no key needed, generous free tier.
@@ -34,7 +32,6 @@
 
 - **Blog switch-on** — Set `MMM_BLOG_FEED` in Vercel (Production + Preview) to the feed address shown on an article in MMM BLADE SEO, then publish an article. Blog isn't in the top menu yet (footer only).
 - **Deep links from search results** — Search jumps to the right page but doesn't scroll to or highlight the exact item. Needs anchor IDs + scrollIntoView.
-- **Search on mobile** — Removed to keep the header clean; desktop only for now. A phone-friendly version (icon in the burger menu?) is on the list.
 - **Bundle size** — >500kb single JS chunk (build warns). Code-splitting per route will speed up first paint on 3G.
 - **Error tracking** — We have traffic analytics now (Vercel), but no error / crash tracking (Sentry-style). Not urgent while traffic is small.
 - **Lawyer review of /legal** — The legal page is a reasonable-standard template; a real SA attorney should review before any big paid-traffic push (~R1,500–R3,000 for 30 min).
@@ -44,6 +41,6 @@
 
 ## Next up (my picks)
 
-- **Distribution, not features** — Last traffic read was 33 visitors / 7 days with 82% bounce. SEO foundation is in; the site now needs *consumption*. Weekly Substack post + 2–3 promo clips per week (we've got the Playwright-rendered video pipeline) landing on Facebook & X will do more for growth than any new page.
-- **Strategy layer** — a lightweight "Ntokozo's rating" per JSE ticker (Watch / Avoid / etc + one-line reason), stored simply and displayed as a branded card next to the TradingView chart on each stock. Ties into Substack articles. This is the real editorial differentiation — the thing nobody else can copy.
+- **Distribution, not features** — Last traffic read was 33 visitors / 7 days with 82% bounce. SEO foundation is in; the site now needs *consumption*. A weekly article + 2–3 promo clips per week (we've got the Playwright-rendered video pipeline) landing on Facebook & X will do more for growth than any new page.
+- **Fact card per JSE share** — What the company does, its latest results and where to look, with sources and signed "Mzansi Money Matters". No Watch/Avoid rating: that can be read as advice, whoever signs it.
 - Deep-link search results to the exact item (article / ticker / event).
