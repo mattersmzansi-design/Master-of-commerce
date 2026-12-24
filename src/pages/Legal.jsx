@@ -108,7 +108,7 @@ export default function LegalPage() {
             <strong>Mzansi Money Matters is an independent financial-media publication. Nothing on this site is personal financial advice, a solicitation to trade, or a recommendation to buy or sell any security, currency, cryptocurrency, or other financial instrument.</strong>
           </P>
           <P>
-            The site publishes market news, live and delayed price data, sector commentary, prediction-market snapshots, and the personal writing of its editor. All of that is provided for <em>general information and education only</em>. It does not take into account your personal financial situation, needs, or goals.
+            The site publishes market news, live and delayed price data, prediction-market snapshots, and the personal writing of its editor. All of that is provided for <em>general information and education only</em>. It does not take into account your personal financial situation, needs, or goals.
           </P>
           <P>
             The publisher is <strong>not</strong> a licensed Financial Services Provider (FSP) under South Africa's Financial Advisory and Intermediary Services Act, 2002 (FAIS), and is not authorised to give you personal financial advice. Before making any investment decision, speak to a licensed adviser who can look at your specific circumstances.
@@ -145,13 +145,13 @@ export default function LegalPage() {
           <P>You may <strong>not</strong>:</P>
           <UL>
             <LI>Scrape, mirror, or systematically copy the site's content, data or code.</LI>
-            <LI>Republish articles, ratings, or sector commentary in full, in any medium, without written permission.</LI>
+            <LI>Republish articles in full, in any medium, without written permission.</LI>
             <LI>Use the site or its embedded services in a way that violates the terms of the underlying platforms (TradingView, Polymarket, Substack, etc.).</LI>
             <LI>Use the site for any illegal, fraudulent, or misleading purpose.</LI>
           </UL>
           <H3>Intellectual property</H3>
           <P>
-            All original written commentary, brand marks (logo, wordmark, "Mzansi Money Matters", "NEWS · DATA · SPORTS" tagline), page design and code are © 2026 Mzansi Money Matters unless credited otherwise. Third-party data and embedded widgets remain the property of their respective owners.
+            All original written commentary, brand marks (logo, wordmark, "Mzansi Money Matters", "NEWS · DATA · MARKETS" tagline), page design and code are © 2026 Mzansi Money Matters unless credited otherwise. Third-party data and embedded widgets remain the property of their respective owners.
           </P>
           <H3>No warranty</H3>
           <P>

@@ -8,14 +8,13 @@ import { SOCIALS, CONTACT_EMAIL, SocialIcon } from "../lib/socials.jsx";
 const BRAND_GRAD = "radial-gradient(130% 150% at 28% 28%, #FBC02D 0%, #F7941E 46%, #F24E01 100%)";
 
 const LINKS = [
-  { label:"Business News",    path:"/news"     },
-  { label:"AI Analyst",       path:"/analyst"  },
-  { label:"JSE",              path:"/jse"      },
-  { label:"Sector Health",    path:"/sectors"  },
-  { label:"NYSE",             path:"/nyse"     },
-  { label:"Crypto",           path:"/crypto"   },
-  { label:"Predictions",      path:"/predictions" },
-  { label:"Economic Calendar",path:"/calendar" },
+  { label:"News",              path:"/news"        },
+  { label:"Blog",              path:"/blog"        },
+  { label:"JSE",               path:"/jse"         },
+  { label:"US Markets",        path:"/nyse"        },
+  { label:"Crypto",            path:"/crypto"      },
+  { label:"Predictions",       path:"/predictions" },
+  { label:"Economic Calendar", path:"/calendar"    },
 ];
 
 const H = 50; // masthead band height
@@ -78,7 +77,7 @@ function Badge({ fill = false }) {
           <span style={{ display:"block", fontFamily:SANS, fontWeight:700, color:C.cyan,
             fontSize:"clamp(7.5px,2.2vw,11px)", lineHeight:1, marginTop:4,
             whiteSpace:"nowrap", letterSpacing:".18em" }}>
-            NEWS&nbsp; · &nbsp;DATA&nbsp; · &nbsp;SPORTS
+            NEWS&nbsp; · &nbsp;DATA&nbsp; · &nbsp;MARKETS
           </span>
         </div>
       </div>
@@ -161,7 +160,7 @@ export default function Nav() {
               display:"flex", alignItems:"center", gap:9, padding:"0 14px" }}>
               <GlassIcon/>
               <input autoFocus value={query} onChange={e => setQuery(e.target.value)}
-                placeholder="Search markets, tickers, news…" aria-label="Search"
+                placeholder="Search pages and articles…" aria-label="Search"
                 style={{ flex:1, height:"100%", border:"none", background:"transparent", outline:"none",
                   fontFamily:SANS, fontSize:14, color:C.ink }} />
             </div>

@@ -7,9 +7,7 @@ import { BASE, esc, fetchList } from "./_blog.js";
 const PAGES = [
   ["/", "daily", "1.0"],
   ["/news", "hourly", "0.9"],
-  ["/sectors", "weekly", "0.9"],
   ["/predictions", "hourly", "0.9"],
-  ["/analyst", "daily", "0.9"],
   ["/blog", "daily", "0.9"],
   ["/jse", "daily", "0.8"],
   ["/nyse", "daily", "0.8"],

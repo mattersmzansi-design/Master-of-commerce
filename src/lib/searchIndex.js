@@ -1,60 +1,19 @@
-// Flat, searchable list of everything on the site.
-// Each entry: { title, subtitle, path, kind } — kind drives the little tag on the result row.
-//
-// Data comes from the same seed constants each page renders from, so a match
-// always corresponds to something you'll actually see on that page. When we
-// swap seeds for live APIs (news feed, live tickers), point this file at the
-// same live source and results stay in sync automatically.
-
-import { ARTICLES }     from "../pages/News.jsx";
-import { MOCK_STOCKS }  from "../pages/NYSE.jsx";
-import { MOCK }         from "../pages/Crypto.jsx";
-import { EVENTS }       from "../pages/Calendar.jsx";
+// Everything the header search can find: the site's pages, plus the articles and
+// Substack posts that App.jsx adds once they load.
+// Each entry: { title, subtitle, path, kind }; kind is the tag on the result row.
 
 const PAGES = [
-  { title:"Home",              subtitle:"Today's brief — markets, news, sport",   path:"/",         kind:"Page" },
-  { title:"Business News",     subtitle:"Latest South African & global finance",  path:"/news",     kind:"Page" },
-  { title:"JSE",               subtitle:"Johannesburg Stock Exchange — live prices",  path:"/jse",     kind:"Page" },
-  { title:"Sector Health",     subtitle:"Weekly commentary on JSE-listed sectors",     path:"/sectors", kind:"Page" },
-  { title:"Prediction Markets",subtitle:"Live Polymarket odds on politics, crypto & economics", path:"/predictions", kind:"Page" },
-  { title:"AI Analyst",        subtitle:"Type any ticker and get a plain-English AI analysis with live data", path:"/analyst", kind:"Page" },
-  { title:"NYSE",              subtitle:"New York Stock Exchange — live prices",  path:"/nyse",     kind:"Page" },
-  { title:"Crypto",            subtitle:"Bitcoin, Ethereum and the top coins",    path:"/crypto",   kind:"Page" },
-  { title:"Economic Calendar", subtitle:"Global data releases and central bank meetings", path:"/calendar", kind:"Page" },
+  { title:"Home",               subtitle:"Today's brief: articles, headlines and prices",         path:"/",            kind:"Page" },
+  { title:"News",               subtitle:"Latest business headlines and our articles",            path:"/news",        kind:"Page" },
+  { title:"Blog",               subtitle:"Plain-English guides to South African and global markets", path:"/blog",     kind:"Page" },
+  { title:"JSE",               subtitle:"Is the market open, Top 40, share prices and answers",  path:"/jse",     kind:"Page" },
+  { title:"US Markets",         subtitle:"S&P 500, NYSE and Nasdaq shares, biggest movers",       path:"/nyse",        kind:"Page" },
+  { title:"Crypto",             subtitle:"Bitcoin, Ethereum and the top 100 coins",               path:"/crypto",      kind:"Page" },
+  { title:"Prediction Markets", subtitle:"Polymarket odds on politics, crypto and economics",     path:"/predictions", kind:"Page" },
+  { title:"Economic Calendar",  subtitle:"Inflation, interest rates, jobs and GDP release dates", path:"/calendar",    kind:"Page" },
 ];
 
-const news = ARTICLES.map(a => ({
-  title:    a.title,
-  subtitle: `${a.cat} · ${a.src} · ${a.time}`,
-  path:     "/news",
-  kind:     "News",
-}));
-
-const stocks = MOCK_STOCKS.map(s => ({
-  title:    `${s.symbol} — ${s.name}`,
-  subtitle: `${s.sector} · $${s.price.toFixed(2)}`,
-  path:     "/nyse",
-  kind:     "NYSE",
-}));
-
-const coins = MOCK.map(c => ({
-  title:    `${c.name} (${c.symbol.toUpperCase()})`,
-  subtitle: `Rank #${c.market_cap_rank} · $${c.current_price.toLocaleString()}`,
-  path:     "/crypto",
-  kind:     "Crypto",
-}));
-
-const events = EVENTS.map(e => ({
-  title:    e.event,
-  subtitle: `${e.date} · ${e.country} · ${e.category} · ${e.impact} impact`,
-  path:     "/calendar",
-  kind:     "Calendar",
-}));
-
-const BASE_INDEX = [...PAGES, ...news, ...stocks, ...coins, ...events];
 let extras = []; // populated at runtime by dynamic sources (Substack, live news, …)
-
-export const INDEX = BASE_INDEX;
 
 // Merge a batch of runtime items into the searchable set. Call this once at
 // app start for each async source (see App.jsx). Deduped by title+path so
@@ -79,7 +38,7 @@ export function search(query, limit = 12) {
   const words = q.split(/\s+/);
 
   const scored = [];
-  for (const item of [...BASE_INDEX, ...extras]) {
+  for (const item of [...PAGES, ...extras]) {
     const title = item.title.toLowerCase();
     const sub   = item.subtitle.toLowerCase();
     let score = 0;

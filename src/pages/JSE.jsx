@@ -1,170 +1,163 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { C, SERIF, MONO, SANS } from "../theme";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
 import TradingViewWidget from "../components/TradingViewWidget";
+import { jseStatus, nextClosures } from "../lib/jseHours";
+import { CHECK, GUIDES, HOURS_NOTE, INTRO, LINKS, LIVE, META, NOTE, QUESTIONS, SHARES, splitFact } from "../lib/jseContent";
+import "./JSE.css";
 
-// Top JSE tickers — displayed in the ticker tape at the top of the page and
-// in the watchlist grid. Add/remove symbols here to reshape the page.
-const JSE_WATCHLIST = [
-  { proName: "JSE:J203",  title: "JSE All Share" },
-  { proName: "JSE:NPN",   title: "Naspers" },
-  { proName: "JSE:PRX",   title: "Prosus" },
-  { proName: "JSE:MTN",   title: "MTN Group" },
-  { proName: "JSE:SBK",   title: "Standard Bank" },
-  { proName: "JSE:FSR",   title: "FirstRand" },
-  { proName: "JSE:AGL",   title: "Anglo American" },
-  { proName: "JSE:GLN",   title: "Glencore" },
-  { proName: "JSE:SHP",   title: "Shoprite" },
-  { proName: "JSE:BHP",   title: "BHP" },
-];
+// "Market today": is the JSE open, is it up or down, and answers to what people search for.
+// The words live in ../lib/jseContent.js, shared with the HTML Google reads (prerender.mjs).
+
+function Out({ href, children, className }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+}
+
+/** A sentence with its source linked beside it. */
+function Fact({ text, src }) {
+  if (!src) return text;
+  const [words, stop] = splitFact(text);
+  return <>{words} (<Out href={src[1]}>{src[0]}</Out>){stop}</>;
+}
+
+function TradingDay() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 20_000);
+    return () => clearInterval(t);
+  }, []);
+  const s = jseStatus(now);
+  const pct = s.progress === null ? 0 : s.progress * 100;
+  return (
+    <div className="jse-day">
+      <div className="jse-w">
+        <div className="jse-state" role="status">
+          <strong>{s.title}</strong>
+          <span>{s.detail}</span>
+        </div>
+        <div className={`jse-line${s.state === "open" ? " is-open" : ""}`} aria-hidden="true">
+          {s.state === "open" && <>
+            <i style={{ width: `${pct}%` }} />
+            {/* Keep the time on the screen in the first and last minutes of the day. */}
+            <b className="jse-num" style={{ left: `clamp(22px, ${pct}%, calc(100% - 22px))` }}>{s.clock}</b>
+          </>}
+        </div>
+        <div className="jse-ends jse-num">
+          <span>09:00 opens</span>
+          <span>{s.shortDay ? "closes early" : "17:00 closes"}</span>
+        </div>
+        {s.shortDay && <p className="jse-sm" style={{ marginBottom: 6 }}><Out href={LINKS.calendar}>See today&apos;s hours on the JSE&apos;s calendar ↗</Out></p>}
+        <p className="jse-sm"><Fact {...HOURS_NOTE} /></p>
+      </div>
+    </div>
+  );
+}
 
 export default function JSEPage() {
+  const [closures] = useState(() => nextClosures());
   return (
-    <div style={{ background: C.bg }}>
-      <PageMeta title="JSE Stocks" description="Live JSE prices, All Share index chart and top South African tickers on the Johannesburg Stock Exchange." path="/jse" />
+    <div>
+      <PageMeta title={META.title} description={META.description} path="/jse" />
       <Nav />
-
-      {/* header */}
-      <div className="mc-pad" style={{ background: C.paper, borderBottom: `2px solid ${C.ink}`, padding: "22px 28px 18px" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <div style={{ fontFamily: MONO, fontSize: 10, color: C.muted, letterSpacing: ".06em", marginBottom: 10 }}>
-            Markets / <span style={{ color: C.ink }}>Johannesburg Stock Exchange</span>
+      <main className="jse">
+        <div className="jse-top">
+          <div className="jse-w">
+            <h1>{INTRO.h1}</h1>
+            <p className="jse-lead">{INTRO.lead}</p>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 12 }}>
+        </div>
+        <TradingDay />
+
+        <div className="jse-w">
+          <section className="jse-sec">
+            <h2>{CHECK.h2}</h2>
+            <p className="jse-mu" style={{ marginTop: 6 }}><Fact {...CHECK.lead} /></p>
+            <div className="jse-card">
+              {CHECK.items.map((it, i) => (
+                <div key={it.h3}>
+                  <h3>{it.h3}</h3>
+                  <p><Fact {...it} /></p>
+                  <Out href={it.url} className={`jse-btn${i ? " is-plain" : ""}`}>{it.button} ↗</Out>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="jse-sec">
+            <h2>{LIVE.h2}</h2>
+            <p className="jse-mu" style={{ marginTop: 6 }}>{LIVE.lead}</p>
+            <div className="jse-live">
+              {LIVE.items.map((it) => (
+                <div key={it.symbol}>
+                  <div className="jse-tv">
+                    <TradingViewWidget kind="mini-symbol-overview" height={210}
+                      config={{ symbol: it.symbol, autosize: false, width: "100%", height: 210, dateRange: "3M", trendLineColor: "#0B7C93",
+                        underLineColor: "rgba(0, 210, 240, 0.18)", underLineBottomColor: "rgba(0, 210, 240, 0)" }} />
+                  </div>
+                  <p className="jse-sm jse-mu"><strong>{it.name}.</strong> <Fact {...it} /></p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="jse-two">
+            <section className="jse-sec">
+              <h2>Big names on the JSE</h2>
+              <ul className="jse-shares">
+                {SHARES.map((s) => (
+                  <li key={s.code}>
+                    <div><strong>{s.name}</strong><span className="jse-sm jse-mu"><span className="jse-num">{s.code}</span> · {s.sector}</span></div>
+                    <Out href={s.url}>See price<span className="mc-sr"> of {s.name}</span> ↗</Out>
+                  </li>
+                ))}
+              </ul>
+            </section>
             <div>
-              <h1 style={{ fontFamily: SERIF, fontSize: "clamp(24px,3.5vw,38px)", fontWeight: 700, color: C.ink, letterSpacing: "-.01em", marginBottom: 6 }}>
-                JSE Stocks
-              </h1>
-              <div style={{ fontFamily: MONO, fontSize: 11, color: C.muted }}>
-                Live prices from TradingView · 15-min delayed
-              </div>
+              <section className="jse-sec">
+                <h2>Understand what you&apos;re seeing</h2>
+                <div className="jse-guides">
+                  {GUIDES.map((g) => <Link key={g.path} to={g.path}>{g.title}<span>{g.text}</span></Link>)}
+                </div>
+              </section>
+              <section className="jse-sec" style={{ paddingTop: 34 }}>
+                <h2>Coming up: JSE holidays and short days</h2>
+                <ul className="jse-closed" style={{ marginTop: 6 }}>
+                  {closures.map((c) => <li key={c.date}><strong>{c.label}</strong><span className="jse-mu">{c.short ? "Closes early" : c.name}</span></li>)}
+                </ul>
+              </section>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* ticker tape strip */}
-      <div style={{ background: C.paper, borderBottom: `1px solid ${C.rule}` }}>
-        <TradingViewWidget
-          kind="ticker-tape"
-          height={46}
-          config={{
-            symbols: JSE_WATCHLIST.map(({ proName, title }) => ({ proName, title })),
-            showSymbolLogo: true,
-            displayMode: "adaptive",
-          }}
-        />
-      </div>
-
-      {/* body */}
-      <section className="mc-pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 28px 60px" }}>
-
-        {/* guide card: sends beginners to the plain-English JSE explainer on the blog */}
-        <div style={{ background: C.paper, border: `1px solid ${C.rule}`, borderLeft: `4px solid ${C.orange}`, borderRadius: 10, padding: "18px 20px", marginBottom: 32, maxWidth: 720 }}>
-          <div style={{ fontFamily: MONO, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: C.orange, marginBottom: 4 }}>
-            Plain-English guide
-          </div>
-          <h2 style={{ fontFamily: SERIF, fontSize: 20, fontWeight: 700, color: C.ink, marginBottom: 6 }}>
-            The JSE explained
-          </h2>
-          <p style={{ fontFamily: SANS, fontSize: 14, color: C.muted, lineHeight: 1.6, marginBottom: 14 }}>
-            When it started, why it's Africa's biggest exchange, the All Share vs the Top 40, and who runs it.
-          </p>
-          <Link
-            to="/blog/jse-explained-all-share-top-40"
-            style={{ display: "inline-block", fontFamily: SANS, fontSize: 13, fontWeight: 700, background: C.orange, color: "#FFFFFF", padding: "10px 16px", borderRadius: 8, textDecoration: "none" }}
-          >
-            Read the guide →
-          </Link>
-        </div>
-
-        {/* hero: JSE All Share advanced chart */}
-        <div style={{ marginBottom: 32 }}>
-          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 12 }}>
-            <div>
-              <div style={{ fontFamily: MONO, fontSize: 9, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", color: C.orange, marginBottom: 4 }}>
-                Benchmark
-              </div>
-              <h2 style={{ fontFamily: SERIF, fontSize: "clamp(20px,2.5vw,28px)", fontWeight: 700, color: C.ink, letterSpacing: "-.005em" }}>
-                JSE All Share Index
-              </h2>
-            </div>
-          </div>
-          <TradingViewWidget
-            kind="advanced-chart"
-            height={480}
-            config={{
-              symbol: "JSE:J203",
-              interval: "D",
-              timezone: "Africa/Johannesburg",
-              style: "3",
-              hide_top_toolbar: false,
-              hide_legend: false,
-              allow_symbol_change: true,
-              save_image: false,
-              details: true,
-            }}
-          />
-        </div>
-
-        {/* top JSE stocks — mini chart grid */}
-        <div style={{ marginBottom: 32 }}>
-          <div style={{ borderTop: `2px solid ${C.ink}`, paddingTop: 20, marginBottom: 16, display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
-            <h2 style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 700, color: C.ink, letterSpacing: "-.005em" }}>
-              Top JSE tickers
-            </h2>
-            <div style={{ fontFamily: MONO, fontSize: 10, color: C.muted, textTransform: "uppercase", letterSpacing: ".08em" }}>
-              Tap a card for full chart
-            </div>
-          </div>
-          <div className="mc-collapse-sm" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
-            {JSE_WATCHLIST.slice(1).map(({ proName, title }) => (
-              <div key={proName} style={{ background: "#FFFFFF", borderRadius: 12, overflow: "hidden", border: `1px solid ${C.rule}` }}>
-                <TradingViewWidget
-                  kind="mini-symbol-overview"
-                  height={220}
-                  config={{
-                    symbol: proName,
-                    width: "100%",
-                    height: "100%",
-                    dateRange: "3M",
-                    trendLineColor: "#00D2F0",
-                    underLineColor: "rgba(0, 210, 240, 0.15)",
-                    underLineBottomColor: "rgba(0, 210, 240, 0)",
-                    chartOnly: false,
-                    noTimeScale: false,
-                  }}
-                />
-              </div>
+        <section className="jse-qs">
+          <div className="jse-w">
+            <h2>The JSE, answered simply</h2>
+            <nav className="jse-tabs" aria-label="Questions">
+              {QUESTIONS.map((x) => <a key={x.id} href={`#${x.id}`}>{x.tab}</a>)}
+            </nav>
+            {QUESTIONS.map((x) => (
+              <article key={x.id} id={x.id} className="jse-q">
+                <h3 style={{ fontSize: 21 }}>{x.q}</h3>
+                <div>
+                  <p className="jse-short">{x.short}</p>
+                  {x.table && (
+                    <table className="jse-table">
+                      <thead><tr>{x.table[0].map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
+                      <tbody>{x.table.slice(1).map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+                    </table>
+                  )}
+                  {x.more.map((m) => <p key={m.text}><Fact {...m} /></p>)}
+                  <p className="jse-read"><Link to={x.read.path}>Read: {x.read.title}</Link></p>
+                </div>
+              </article>
             ))}
+            <p className="jse-sm jse-mu" style={{ marginTop: 8 }}>{NOTE}</p>
           </div>
-        </div>
-
-        {/* market screener — full JSE market */}
-        <div>
-          <div style={{ borderTop: `2px solid ${C.ink}`, paddingTop: 20, marginBottom: 16 }}>
-            <h2 style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 700, color: C.ink, letterSpacing: "-.005em" }}>
-              JSE market screener
-            </h2>
-          </div>
-          <TradingViewWidget
-            kind="screener"
-            height={540}
-            config={{
-              market: "za",
-              showToolbar: true,
-              defaultColumn: "overview",
-              defaultScreen: "general",
-              width: "100%",
-              height: "100%",
-            }}
-          />
-        </div>
-      </section>
-
-      <Footer note="JSE data via TradingView · Prices may be delayed 15 minutes" />
+        </section>
+      </main>
+      <Footer note="Rand and fund prices via TradingView" />
     </div>
   );
 }

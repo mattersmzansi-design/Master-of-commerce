@@ -4,11 +4,8 @@
 // Each RSS source formats these slightly differently; this handles RSS 2.0
 // and basic Atom.
 
-// Browser-like UA — many news sites block anything that looks like a bot.
-// This is honest (we identify as a desktop Chrome on Linux) and matches what
-// a real reader's browser sends. The site's robots.txt still governs what
-// we're allowed to read; RSS feeds are explicitly published for machines.
-const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+// Say who we are. If a site refuses this, drop it from sources.js; never disguise the request.
+const UA = "MzansiMoneyMatters-NewsAgg/1.0 (+https://www.mzansimoneymatters.co.za)";
 
 export async function fetchFeed(source) {
   const r = await fetch(source.url, {

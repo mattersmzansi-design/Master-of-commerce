@@ -71,18 +71,20 @@ function tokenSet(m) {
   return bag;
 }
 
+const SPORT = /\b(sports?|games|esports|basketball|football|soccer|baseball|hockey|nba|nfl|mlb|nhl|ncaa|golf|f1)\b/;
+const POSITIVE = new RegExp(`\\b(${POSITIVE_KEYWORDS.map(k => k.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`);
+
 function passesFilters(m) {
   const q = (m.question || "").toLowerCase();
   for (const bad of BLOCKED_TOKENS) if (q.includes(bad)) return false;
+  if (SPORT.test(`${m.slug || ""} ${tokenSet(m).join(" ")}`.toLowerCase().replace(/-/g, " "))) return false;
 
   // 1) Any category-ish tag that matches our allowlist? Accept.
   const tokens = tokenSet(m);
   for (const t of tokens) if (ALLOWED_CATEGORIES.has(t)) return true;
 
   // 2) Question text mentions a finance/politics/crypto signal? Accept.
-  for (const kw of POSITIVE_KEYWORDS) if (q.includes(kw)) return true;
-
-  return false;
+  return POSITIVE.test(q);
 }
 
 function inferCategory(m) {
@@ -90,7 +92,7 @@ function inferCategory(m) {
   const tokens = tokenSet(m).join(" ");
   const q = (m.question || "").toLowerCase();
   const hay = `${tokens} ${q}`;
-  if (/(bitcoin|btc|ethereum|eth|crypto|solana|xrp|coinbase|binance|etf)/.test(hay)) return "crypto";
+  if (/\b(bitcoin|btc|ethereum|eth|crypto|solana|xrp|coinbase|binance)\b/.test(hay)) return "crypto";
   if (/(election|president|congress|parliament|supreme court|senate|prime minister|cabinet)/.test(hay)) return "politics";
   return "business";  // catch-all for Fed/rates/inflation/econ etc.
 }
@@ -126,7 +128,7 @@ export default async function handler(req, res) {
       archived:  "false",
       order:     "volume24hr",
       ascending: "false",
-      limit:     "60",
+      limit:     "200",
     });
     const r = await fetch(`${GAMMA_URL}?${params.toString()}`, {
       headers: { "User-Agent": "MzansiMoneyMatters/1.0 (+https://www.mzansimoneymatters.co.za)" },
@@ -161,6 +163,8 @@ export default async function handler(req, res) {
       .filter(passesFilters)
       .map(normalise)
       .filter(m => m.outcomes.length >= 2 && m.prices.length === m.outcomes.length)
+      // A market at 97%+ is already settled in traders' eyes; it tells a reader nothing.
+      .filter(m => Math.max(...m.prices) < 0.97)
       .slice(0, 24);
 
     res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=900");

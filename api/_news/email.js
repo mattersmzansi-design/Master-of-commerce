@@ -74,7 +74,7 @@ function emailHtml({ draft, topicLabel, sourceCount, approve, reject }) {
   <h2 style="font-size:14px;font-weight:700;margin:24px 0 8px">Draft preview</h2>
   <pre style="white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.55;background:#fff;border:1px solid #e3d8c7;border-radius:8px;padding:16px;color:#012030">${escapeHtml(draft.markdown)}</pre>
 
-  <p style="font-size:11px;color:#6b7a82;margin-top:24px">You are receiving this because the news aggregator detected ${sourceCount} of its 10 sources covering the same story. Links expire when the draft is reviewed.</p>
+  <p style="font-size:11px;color:#6b7a82;margin-top:24px">You are receiving this because the news aggregator detected ${sourceCount} of its sources covering the same story. Links expire when the draft is reviewed.</p>
 </body></html>`;
 }
 

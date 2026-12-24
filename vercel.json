@@ -9,6 +9,16 @@
       "source": "/blog/bitcoin-falls-below-60000-what-drove-it",
       "destination": "/blog/bitcoin-falls-below-60000-what-drove-it-2",
       "permanent": true
+    },
+    {
+      "source": "/analyst",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sectors",
+      "destination": "/jse",
+      "permanent": false
     }
   ],
   "rewrites": [

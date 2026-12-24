@@ -14,7 +14,7 @@ const SITE_NAME = "Mzansi Money Matters";
 
 export default function PageMeta({ title, description, path = "" }) {
   const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
-  const desc = description || "Your daily brief for South African & global markets — news, live data and sector commentary.";
+  const desc = description || "Your daily brief for South African & global markets — news, live data and plain-English guides.";
   const canonical = `${BASE}${path}`;
   return (
     <Helmet>

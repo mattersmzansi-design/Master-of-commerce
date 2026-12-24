@@ -2,7 +2,7 @@
 // Both the News page and the Home "Today's Brief" use this so the fetch +
 // mapping logic lives in one place. The key comes from the VITE_MARKETAUX_KEY
 // env var and is never hard-coded or committed; if it's missing or the request
-// fails, callers fall back to their sample stories.
+// fails, callers simply show no headlines.
 
 export const MARKETAUX_KEY = import.meta.env.VITE_MARKETAUX_KEY;
 
@@ -39,7 +39,7 @@ export const mapArticle = (a) => ({
 });
 
 // Fetch up to `limit` live headlines. Resolves to [] on any problem so callers
-// can simply do `if (list.length) setLive(list)` and keep their fallback data.
+// can hide the section.
 export async function fetchLiveNews(limit = 3) {
   if (!MARKETAUX_KEY) return [];
   try {

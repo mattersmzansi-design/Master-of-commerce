@@ -15,186 +15,81 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { META as JSE_META } from './src/lib/jseContent.js';
+import { jseMarkup } from './src/lib/jseMarkup.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, 'dist');
 const BASE = 'https://www.mzansimoneymatters.co.za';
 
-// One entry per sitemap route. `preview` is the HTML Google will index — write
-// it like a mini landing page for the route: real headings, a two-sentence
-// intro, and the primary keywords readers would search for. React replaces
-// this at hydration time with the live app.
+// One entry per fixed page. `preview` is what crawlers and slow connections see before
+// React loads, so it may only describe things that are really on the page.
 const ROUTES = [
   {
     path: '/',
     title: "Today's Brief — Mzansi Money Matters",
-    description: "South African & global markets, live JSE, NYSE and crypto prices, weekly sector commentary, business news and the economic calendar — one place, free, educational.",
+    description: "Our latest plain-English articles, business headlines, live market prices and the week's economic releases, for South Africans who follow global markets.",
     preview: `
-      <h1>Mzansi Money Matters — Today's Brief</h1>
-      <p><strong>Your daily brief for South African &amp; global markets.</strong> Live prices from the JSE, NYSE and crypto, the latest business news, a weekly health score for every JSE sector, prediction-market odds, and the week's upcoming economic data releases — one place, free, educational.</p>
-      <h2>Live markets</h2>
-      <ul>
-        <li>JSE All Share, Top 40 and the biggest Johannesburg Stock Exchange tickers.</li>
-        <li>NYSE: Apple, Microsoft, NVIDIA, Tesla, Amazon, Meta and the S&amp;P 500.</li>
-        <li>Crypto: Bitcoin (BTC), Ethereum (ETH) and the top 100 coins by market cap, via CoinGecko.</li>
-        <li>USD/ZAR, Gold (XAU) and other key macro tiles.</li>
-      </ul>
-      <h2>South African business news</h2>
-      <p>Top story, side headlines and bottom-row stories — every headline links straight through to the full report. SA Economy, JSE, Crypto, NYSE and Global categories, updated through the day.</p>
-      <h2>Weekly sector commentary &amp; prediction markets</h2>
-      <p>Educational-only commentary on the health of every JSE-listed sector — tailwinds, headwinds and what to watch — plus live Polymarket odds on politics, crypto and business events.</p>
+      <h1>Mzansi Money Matters</h1>
+      <p>Plain-English articles on South African and global markets, the latest business headlines, and live prices for the S&amp;P 500, Nasdaq 100, rand, gold, Brent oil, Bitcoin and Ethereum.</p>
+      <h2>Shares to watch</h2>
+      <p>South African companies that trade in New York, and the biggest US shares.</p>
+      <h2>Coming up</h2>
+      <p>This week's inflation, interest rate, jobs and GDP releases.</p>
+      <p><a href="/blog">Read the blog</a> · <a href="/news">News</a> · <a href="/jse">JSE</a> · <a href="/nyse">US Markets</a> · <a href="/crypto">Crypto</a> · <a href="/calendar">Economic Calendar</a></p>
     `,
   },
   {
     path: '/news',
-    title: "Business News — Mzansi Money Matters",
-    description: "Breaking South African and global business news — JSE results, Reserve Bank decisions, Rand updates, crypto moves, Fed news and more. Educational coverage, not advice.",
+    title: "News — Mzansi Money Matters",
+    description: "Business headlines from the wires and our own plain-English articles on South African and global markets.",
     preview: `
-      <h1>Business News</h1>
-      <p><strong>The latest business, markets and economy headlines for South Africa and the world.</strong> Live wire stories from Reuters, Bloomberg, Business Day, Fin24 and more, plus Ntokozo's own weekly commentary from Substack.</p>
-      <h2>Latest stories</h2>
-      <ul>
-        <li><strong>SA Economy</strong> — Reserve Bank rate decisions, CPI, unemployment, Rand strength and the National Treasury.</li>
-        <li><strong>JSE</strong> — Naspers, Prosus, MTN, Standard Bank, Shoprite, Anglo American, Sasol and all Top-40 earnings and corporate news.</li>
-        <li><strong>Crypto</strong> — Bitcoin, Ethereum, Solana, ETF inflows and institutional moves.</li>
-        <li><strong>NYSE &amp; Global</strong> — NVIDIA, Apple, Microsoft, the Fed, ECB and major macro events.</li>
-      </ul>
-      <h2>Ntokozo's take</h2>
-      <p>Weekly long-form commentary from Ntokozo Cele's Substack, syndicated here as a dedicated "Ntokozo's take" section with click-through to the full post.</p>
-    `,
-  },
-  {
-    path: '/sectors',
-    title: "JSE Sector Health — Mzansi Money Matters",
-    description: "Weekly educational commentary on the health of every JSE sector — tailwinds, headwinds, cycle position and what to watch next. Not financial advice.",
-    preview: `
-      <h1>JSE Sector Health</h1>
-      <p><strong>Weekly educational commentary on the health of JSE-listed sectors</strong> — tailwinds, headwinds, cycle position and what to watch next. Each sector carries a 0–100 health score, a short narrative explaining the number, and the key stories moving the sector this week.</p>
-      <h2>Sectors covered</h2>
-      <ul>
-        <li>Financials — banks, insurers and the broader South African credit cycle.</li>
-        <li>Resources — mining, oil &amp; gas, metals and commodity exposure.</li>
-        <li>Retail &amp; Consumer — grocers, apparel, consumer staples and SA household spend.</li>
-        <li>Industrials &amp; Property — construction, logistics, REITs and infrastructure.</li>
-        <li>Tech &amp; Telecoms — Naspers, Prosus, MTN, Vodacom and SA's tech ecosystem.</li>
-      </ul>
-      <p><em>This content is general market commentary for educational purposes only, not personal financial advice. It does not constitute a recommendation to buy or sell any security.</em></p>
+      <h1>News</h1>
+      <p>The latest business headlines, each linking to the original report, and our own plain-English articles on the JSE, the rand, US shares, crypto and the South African economy.</p>
+      <p><a href="/blog">All our articles</a></p>
     `,
   },
   {
     path: '/predictions',
     title: "Prediction Markets — Mzansi Money Matters",
-    description: "Live Polymarket odds on politics, crypto and business — what the betting markets actually think the probability of each outcome is. Educational, not financial advice.",
+    description: "Live Polymarket odds on politics, crypto and economics. Educational, not financial advice.",
     preview: `
       <h1>Prediction Markets</h1>
-      <p><strong>What the betting markets actually think.</strong> Live Polymarket odds on politics, crypto and business events — curated to serious markets only, with sports, celebrity and tasteless markets filtered out.</p>
-      <h2>Categories tracked</h2>
-      <ul>
-        <li><strong>Politics</strong> — US elections, SA elections, geopolitical events.</li>
-        <li><strong>Crypto</strong> — Bitcoin and Ethereum price targets, ETF approvals, on-chain milestones.</li>
-        <li><strong>Business &amp; Economy</strong> — Fed rate decisions, M&amp;A outcomes, earnings surprises.</li>
-      </ul>
-      <p>Each market shows the leading outcome as a colour-graded probability, the full YES/NO split (or top-3 for multi-outcome markets), 24-hour trading volume, and a direct link to Polymarket if you want to dig deeper.</p>
-      <p><em>Market pricing information for educational purposes only — not a recommendation to trade or bet.</em></p>
-    `,
-  },
-  {
-    path: '/analyst',
-    title: "AI Analyst — Mzansi Money Matters",
-    description: "Claude-powered educational breakdown of any JSE, NYSE or crypto ticker — snapshot, what the business does, what the numbers suggest, what to watch. Not financial advice.",
-    preview: `
-      <h1>AI Analyst</h1>
-      <p><strong>A Claude-powered educational breakdown of any stock or crypto ticker.</strong> Paste a symbol — Naspers (NPN), Apple (AAPL), Bitcoin (BTC), any JSE/NYSE listing or top crypto — and the AI Analyst pulls a live quote, company fundamentals and recent news, then returns a structured plain-English analysis.</p>
-      <h2>Every report covers</h2>
-      <ul>
-        <li><strong>Snapshot</strong> — current price, 24-hour move, market cap, key ratios.</li>
-        <li><strong>What the business does</strong> — the company in two sentences, written for a reader not a textbook.</li>
-        <li><strong>What the numbers suggest</strong> — what the quote and fundamentals imply about where things stand.</li>
-        <li><strong>What to watch</strong> — the next catalysts, earnings dates and sector-level risks.</li>
-      </ul>
-      <p>Share-ready: each report has a one-click "Share to Facebook" button that posts the summary + a canonical deep link that re-runs the same analysis.</p>
-      <p><em>Educational breakdown for information purposes only — not personal financial advice, not a recommendation to buy or sell.</em></p>
+      <p>What traders on Polymarket are currently pricing for political, crypto and economic events, with the odds, the 24-hour trading volume and a link to each market.</p>
+      <p>Educational information, not a forecast and not a recommendation to trade or bet.</p>
     `,
   },
   {
     path: '/jse',
-    title: "JSE Stocks — Mzansi Money Matters",
-    description: "Live JSE prices, All Share index chart and top Johannesburg Stock Exchange tickers — Naspers, Prosus, MTN, Standard Bank, Anglo American, Shoprite and more.",
-    preview: `
-      <h1>JSE — Johannesburg Stock Exchange</h1>
-      <p><strong>Live JSE All Share index chart, top-10 ticker tape and the biggest Johannesburg Stock Exchange stocks</strong> at a glance. Price, chart, and recent news for every major South African listed company.</p>
-      <h2>Tracked tickers</h2>
-      <ul>
-        <li><strong>JSE:J203</strong> — JSE All Share Index</li>
-        <li><strong>NPN</strong> — Naspers</li>
-        <li><strong>PRX</strong> — Prosus</li>
-        <li><strong>MTN</strong> — MTN Group</li>
-        <li><strong>SBK</strong> — Standard Bank</li>
-        <li><strong>FSR</strong> — FirstRand</li>
-        <li><strong>AGL</strong> — Anglo American</li>
-        <li><strong>GLN</strong> — Glencore</li>
-        <li><strong>SHP</strong> — Shoprite</li>
-        <li><strong>BHP</strong> — BHP Group</li>
-      </ul>
-      <p>Powered by TradingView widgets with real-time Johannesburg Stock Exchange data. Click any ticker for the AI Analyst's full breakdown.</p>
-    `,
+    title: `${JSE_META.title} · Mzansi Money Matters`,
+    description: JSE_META.description,
+    preview: jseMarkup(),
   },
   {
     path: '/nyse',
-    title: "NYSE Stocks — Mzansi Money Matters",
-    description: "Live NYSE prices and charts for Apple, Microsoft, NVIDIA, Tesla, Amazon, Meta and the S&P 500 — the global stocks that move the JSE too.",
+    title: "US Markets — Mzansi Money Matters",
+    description: "S&P 500 chart, prices for the biggest US shares, and today's top gainers and losers on the NYSE and Nasdaq, with US trading hours in SA time.",
     preview: `
-      <h1>NYSE — New York Stock Exchange</h1>
-      <p><strong>Live NYSE and Nasdaq prices for the US stocks that move the whole world — and the JSE too.</strong> Chart, latest quote and recent news for every major American listing.</p>
-      <h2>Top tickers</h2>
-      <ul>
-        <li><strong>AAPL</strong> — Apple</li>
-        <li><strong>MSFT</strong> — Microsoft</li>
-        <li><strong>NVDA</strong> — NVIDIA</li>
-        <li><strong>TSLA</strong> — Tesla</li>
-        <li><strong>AMZN</strong> — Amazon</li>
-        <li><strong>META</strong> — Meta Platforms</li>
-        <li><strong>GOOGL</strong> — Alphabet</li>
-        <li><strong>SPX</strong> — S&amp;P 500 Index</li>
-      </ul>
-      <p>Prices via Alpha Vantage and TradingView. Click any ticker to get the AI Analyst's structured take.</p>
+      <h1>US Markets</h1>
+      <p>An S&amp;P 500 chart, prices for Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta, Tesla and JPMorgan, and today's most active shares, gainers and losers.</p>
     `,
   },
   {
     path: '/crypto',
-    title: "Live Crypto Prices — Mzansi Money Matters",
-    description: "Live prices for Bitcoin, Ethereum, Solana, XRP, Cardano and the top 100 cryptocurrencies by market cap. Educational, powered by CoinGecko.",
+    title: "Crypto Prices — Mzansi Money Matters",
+    description: "Live prices for Bitcoin, Ethereum and the top 100 cryptocurrencies by market cap, from CoinGecko.",
     preview: `
-      <h1>Live Crypto Prices</h1>
-      <p><strong>Live prices for Bitcoin, Ethereum, Solana and the top 100 cryptocurrencies by market cap</strong>, powered by CoinGecko. 24-hour change, market cap, trading volume and a mini sparkline chart for every coin — plus category filters for L1s, DeFi, memes and more.</p>
-      <h2>Top coins tracked</h2>
-      <ul>
-        <li><strong>BTC</strong> — Bitcoin</li>
-        <li><strong>ETH</strong> — Ethereum</li>
-        <li><strong>SOL</strong> — Solana</li>
-        <li><strong>XRP</strong> — XRP</li>
-        <li><strong>ADA</strong> — Cardano</li>
-        <li><strong>DOGE</strong> — Dogecoin</li>
-        <li>…and the top 100 by market cap.</li>
-      </ul>
-      <p>Click any coin for the AI Analyst's educational breakdown — snapshot, what the project does, what the numbers suggest, what to watch next.</p>
+      <h1>Cryptocurrency Markets</h1>
+      <p>Live prices for Bitcoin, Ethereum and the top 100 coins by market cap, with 24-hour change, 7-day chart, market cap and trading volume. Data from CoinGecko.</p>
     `,
   },
   {
     path: '/calendar',
     title: "Economic Calendar — Mzansi Money Matters",
-    description: "Upcoming South African and global data releases — CPI, GDP, rate decisions, unemployment, retail sales. Dates, times, forecasts and prior readings.",
+    description: "Upcoming inflation, interest rate, jobs and GDP releases for South Africa, the US, the eurozone, the UK, China and Japan.",
     preview: `
       <h1>Economic Calendar</h1>
-      <p><strong>Upcoming data releases, central bank decisions and market-moving events</strong> for South Africa and the world. CPI, GDP, unemployment, retail sales, PMI, Fed/SARB/ECB rate decisions — dates, times, forecasts and prior readings in one place.</p>
-      <h2>Coverage</h2>
-      <ul>
-        <li><strong>South Africa</strong> — SARB MPC rate decisions, CPI, GDP, trade balance, SARS tax collections, unemployment.</li>
-        <li><strong>United States</strong> — Fed FOMC, Non-Farm Payrolls, CPI, retail sales, PCE, GDP.</li>
-        <li><strong>Eurozone &amp; United Kingdom</strong> — ECB and BoE rate decisions, ZEW sentiment, inflation prints.</li>
-        <li><strong>China &amp; Japan</strong> — PMI, GDP, trade and central bank meetings.</li>
-      </ul>
-      <p>Filter by country, impact (high / medium / low) and date range. Educational calendar for information, not a trading signal.</p>
+      <p>Upcoming economic releases for South Africa, the US, the eurozone, the UK, China and Japan, with the forecast and the previous figure.</p>
     `,
   },
   {

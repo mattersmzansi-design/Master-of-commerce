@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { C, SERIF, MONO, SANS } from "../theme";
+import { C, MONO, SANS } from "../theme";
 import { SOCIALS, CONTACT_EMAIL, SocialIcon } from "../lib/socials.jsx";
 import { SUBSTACK_URL } from "../lib/substack.js";
 
@@ -7,15 +7,13 @@ import { SUBSTACK_URL } from "../lib/substack.js";
 // If a section doesn't exist yet, it doesn't appear here.
 const COLS = [
   { title:"Markets",    links:[
-    { l:"AI Analyst",         path:"/analyst"     },
-    { l:"JSE Stocks",         path:"/jse"         },
-    { l:"Sector Health",      path:"/sectors"     },
-    { l:"NYSE Stocks",        path:"/nyse"        },
+    { l:"JSE",         path:"/jse"         },
+    { l:"US Markets",        path:"/nyse"        },
     { l:"Crypto",             path:"/crypto"      },
     { l:"Prediction Markets", path:"/predictions" },
   ]},
   { title:"News & Data", links:[
-    { l:"Business News",      path:"/news"        },
+    { l:"News",      path:"/news"        },
     { l:"Economic Calendar",  path:"/calendar"    },
     { l:"Blog",               path:"/blog"        },
   ]},
@@ -40,7 +38,7 @@ export default function Footer({ note, children }) {
                 <span style={{ fontFamily:SANS, fontWeight:800, fontSize:9, color:C.cyan, letterSpacing:".28em", textTransform:"uppercase", marginTop:4 }}>Markets · News · Data</span>
               </div>
             </div>
-            <p style={{ fontFamily:SANS, fontSize:13, color:"rgba(255,255,255,.5)", lineHeight:1.7, maxWidth:220 }}>Your daily brief for South African &amp; global markets — news, live data and sector commentary.</p>
+            <p style={{ fontFamily:SANS, fontSize:13, color:"rgba(255,255,255,.5)", lineHeight:1.7, maxWidth:220 }}>Your daily brief for South African &amp; global markets — news, live data and plain-English guides.</p>
 
             {/* Socials + contact */}
             <div style={{ marginTop:18, display:"flex", flexWrap:"wrap", gap:10 }}>
@@ -90,7 +88,7 @@ export default function Footer({ note, children }) {
             <Link to="/legal#terms"      style={{ fontFamily:MONO, fontSize:11, color:"rgba(255,255,255,.55)" }}>Terms</Link>
             <Link to="/legal#privacy"    style={{ fontFamily:MONO, fontSize:11, color:"rgba(255,255,255,.55)" }}>Privacy</Link>
           </div>
-          <div style={{ fontFamily:MONO, fontSize:11, color:"rgba(255,255,255,.35)" }}>{note || "Crypto via CoinGecko"}</div>
+          <div style={{ fontFamily:MONO, fontSize:11, color:"rgba(255,255,255,.35)" }}>{note || "Market data via TradingView & CoinGecko"}</div>
         </div>
       </div>
     </footer>
