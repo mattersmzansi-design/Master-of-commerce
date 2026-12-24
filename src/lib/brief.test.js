@@ -43,6 +43,6 @@ test("the title follows South African time", () => {
 
 test("the stamp says which day an old price is from", () => {
   const now = new Date("2026-12-24T04:00:00Z");
-  assert.equal(briefStamp({ zar: { price: 1, prev: 1, time: Date.parse("2026-12-24T01:52:00Z") / 1000 } }, now), "Thursday 24 December, prices at 03:52");
-  assert.match(briefStamp({ zar: { price: 1, prev: 1, time: Date.parse("2026-12-23T19:00:00Z") / 1000 } }, now), /prices at 21:00 on Wednesday$/);
+  assert.equal(briefStamp({ zar: { price: 1, prev: 1, time: Date.parse("2026-12-24T01:52:00Z") / 1000 } }, now), "Thursday 24 December, latest price 03:52");
+  assert.match(briefStamp({ zar: { price: 1, prev: 1, time: Date.parse("2026-12-23T19:00:00Z") / 1000 } }, now), /latest price 21:00 on Wednesday$/);
 });

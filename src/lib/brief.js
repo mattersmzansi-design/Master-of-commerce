@@ -72,7 +72,7 @@ export function briefTitle(now = new Date()) {
   return h < 17 ? "What's moving today" : "How the day went";
 }
 
-/** "Thursday 24 December, prices at 03:52" from the newest price we have. */
+/** "Thursday 24 December, latest price 03:52" from the newest price we have. */
 export function briefStamp(quotes, now = new Date()) {
   const day = `${now.toLocaleDateString("en-GB", { timeZone: SAST, weekday: "long" })} ${now.toLocaleDateString("en-GB", { timeZone: SAST, day: "numeric", month: "long" })}`;
   const times = Object.values(quotes || {}).filter(usable).map((q) => q.time).filter(Boolean);
@@ -80,5 +80,5 @@ export function briefStamp(quotes, now = new Date()) {
   const at = new Date(Math.max(...times) * 1000);
   const same = at.toLocaleDateString("en-GB", { timeZone: SAST }) === now.toLocaleDateString("en-GB", { timeZone: SAST });
   const clock = at.toLocaleTimeString("en-GB", { timeZone: SAST, hour: "2-digit", minute: "2-digit" });
-  return `${day}, prices at ${clock}${same ? "" : ` on ${weekday(at / 1000, SAST)}`}`;
+  return `${day}, latest price ${clock}${same ? "" : ` on ${weekday(at / 1000, SAST)}`}`;
 }

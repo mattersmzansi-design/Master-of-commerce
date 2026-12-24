@@ -115,7 +115,7 @@ export default function LegalPage() {
           </P>
           <H3>Data accuracy &amp; timeliness</H3>
           <P>
-            Prices, charts, odds and calendar events shown on this site are sourced from third parties (including CoinGecko, TradingView, Yahoo Finance, Polymarket and the news outlets named beside each headline) and may be delayed, cached, incorrect, or unavailable. We make no warranty that anything shown is accurate, current or complete. Do not rely on it for real-money decisions.
+            Prices, charts, odds and calendar events shown on this site are sourced from third parties (including CoinGecko, TradingView, Yahoo Finance, Twelve Data, the European Central Bank, Polymarket and the news outlets named beside each headline) and may be delayed, cached, incorrect, or unavailable. We make no warranty that anything shown is accurate, current or complete. Do not rely on it for real-money decisions.
           </P>
           <H3>Third-party embeds &amp; links</H3>
           <P>

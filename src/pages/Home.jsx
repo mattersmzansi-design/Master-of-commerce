@@ -8,7 +8,7 @@ import { briefRows, briefStamp, briefTitle } from "../lib/brief.js";
 import { loadBlogList, longDate } from "../lib/blog.js";
 import { credit, loadHeadlines } from "../lib/headlines.js";
 import { jseStatus } from "../lib/jseHours.js";
-import { HEADLINE_SYMBOLS } from "../lib/symbols.js";
+import { BRIEF_FALLBACK } from "../lib/symbols.js";
 import "./Home.css";
 
 // The morning brief: five numbers in plain sentences, three stories, then the background.
@@ -59,7 +59,7 @@ export default function Home() {
 
   const quotes = { ...brief?.quotes, btc };
   const rows = briefRows(quotes);
-  const feedDown = brief && !Object.keys(brief.quotes).length;
+  const missing = Object.keys(BRIEF_FALLBACK).filter((k) => !brief?.quotes?.[k]);
   const jse = jseStatus(now);
   const [latest, ...older] = articles;
   const guides = older.filter((a) => /south african markets|money basics/i.test(a.topic || "")).slice(0, 3);
@@ -74,7 +74,7 @@ export default function Home() {
             <p className="brief-meta">{briefStamp(quotes, now)}</p>
             <h1 id="brief-h1">{briefTitle(now)}</h1>
             {!brief && <p className="brief-meta brief-wait">Loading prices…</p>}
-            {brief && !feedDown && (
+            {brief && rows.length > 0 && (
               <ul className="brief-rows">
                 {rows.map((r) => (
                   <li key={r.key}>
@@ -85,9 +85,9 @@ export default function Home() {
                 ))}
               </ul>
             )}
-            {feedDown && (
-              <TradingViewWidget kind="market-quotes" height={400}
-                config={{ symbolsGroups: [{ name: "Markets now", symbols: HEADLINE_SYMBOLS.map((s) => ({ name: s.proName, displayName: s.title })) }], showSymbolLogo: true }} />
+            {brief && missing.length > 0 && (
+              <TradingViewWidget kind="market-quotes" height={86 + missing.length * 36}
+                config={{ symbolsGroups: [{ name: "Prices", symbols: missing.map((k) => BRIEF_FALLBACK[k]) }], showSymbolLogo: true }} />
             )}
             <p className="brief-jse"><Link to="/jse"><strong>{jse.title}.</strong> {jse.detail}</Link></p>
           </section>
@@ -144,7 +144,7 @@ export default function Home() {
           </section>
         </div>
       </main>
-      <Footer note="Prices via Yahoo Finance and CoinGecko, may be delayed · Calendar via TradingView" />
+      <Footer note="Prices via Yahoo Finance, Twelve Data, ECB, TradingView and CoinGecko, may be delayed" />
     </div>
   );
 }
