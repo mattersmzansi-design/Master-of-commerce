@@ -31,7 +31,7 @@ export default function App() {
     fetchSubstackPosts().then(posts => {
       addToIndex(posts.map(p => ({
         title:    p.title,
-        subtitle: `Substack · ${p.author || "Ntokozo Cele"} · ${new Date(p.date).toLocaleDateString("en-ZA",{day:"numeric",month:"short"})}`,
+        subtitle: `Our newsletter · ${new Date(p.date).toLocaleDateString("en-ZA",{day:"numeric",month:"short"})}`,
         path:     p.link,       // external Substack URL — the search handler treats http(s) links as new-tab
         kind:     "Substack",
       })));

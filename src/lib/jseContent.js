@@ -18,7 +18,8 @@ export const INTRO = {
 export const LINKS = {
   top40: "https://finance.yahoo.com/quote/%5EJ200.JO/",
   allShare: "https://finance.yahoo.com/quote/%5EJ203.JO/",
-  calendar: "https://www.jse.co.za/trade/market-hours-and-holiday-calendar",
+  // The front page on purpose: the JSE moved its calendar page and the old address became "Page not found".
+  jse: "https://www.jse.co.za/",
 };
 
 const SRC = {

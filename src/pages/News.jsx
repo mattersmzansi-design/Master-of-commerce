@@ -67,7 +67,7 @@ export default function NewsPage() {
             {posts.length > 0 && (
               <div style={{ marginBottom:36 }}>
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", borderBottom:`1px solid ${C.rule}`, paddingBottom:8 }}>
-                  <h2 style={H2}>Ntokozo's take</h2>
+                  <h2 style={H2}>From our newsletter</h2>
                   <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" style={{ ...META, fontWeight:600, color:C.blue }}>All posts on Substack →</a>
                 </div>
                 {posts.slice(0,3).map(p => (
