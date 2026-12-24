@@ -27,16 +27,18 @@ const BASE = 'https://www.mzansimoneymatters.co.za';
 const ROUTES = [
   {
     path: '/',
-    title: "Today's Brief — Mzansi Money Matters",
-    description: "Our latest plain-English articles, business headlines, live market prices and the week's economic releases, for South Africans who follow global markets.",
+    title: "Today's Market Brief — Mzansi Money Matters",
+    description: "The rand, US shares, gold, oil and bitcoin in plain sentences, the three business stories to know, and what's coming up.",
     preview: `
-      <h1>Mzansi Money Matters</h1>
-      <p>Plain-English articles on South African and global markets, the latest business headlines, and live prices for the S&amp;P 500, Nasdaq 100, rand, gold, Brent oil, Bitcoin and Ethereum.</p>
-      <h2>Share prices</h2>
-      <p>South African companies that trade in New York, and the biggest US shares.</p>
+      <h1>Today's market brief</h1>
+      <p>What moved in the rand, US shares, gold, Brent oil and bitcoin, each explained in one plain sentence.</p>
+      <h2>Three stories to know</h2>
+      <p>The business headlines that matter most right now, from South African and global outlets. <a href="/news">All of today's headlines</a></p>
+      <h2>Understand it</h2>
+      <p>Plain-English guides to the JSE, the rand and investing words. <a href="/blog">All guides</a></p>
       <h2>Coming up</h2>
-      <p>This week's inflation, interest rate, jobs and GDP releases.</p>
-      <p><a href="/blog">Read the blog</a> · <a href="/news">News</a> · <a href="/jse">JSE</a> · <a href="/nyse">US Markets</a> · <a href="/crypto">Crypto</a> · <a href="/calendar">Economic Calendar</a></p>
+      <p>Economic releases that can move markets. <a href="/calendar">Full calendar</a></p>
+      <p><a href="/jse">JSE</a> · <a href="/nyse">US Markets</a> · <a href="/crypto">Crypto</a> · <a href="/predictions">Predictions</a></p>
     `,
   },
   {
@@ -71,7 +73,7 @@ const ROUTES = [
     description: "S&P 500 chart, prices for the biggest US shares, and today's top gainers and losers on the NYSE and Nasdaq, with US trading hours in SA time.",
     preview: `
       <h1>US Markets</h1>
-      <p>An S&amp;P 500 chart, prices for Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta, Tesla and JPMorgan, and today's most active shares, gainers and losers.</p>
+      <p>An S&amp;P 500 chart, prices for Apple, Microsoft, Nvidia, Alphabet, Amazon, Meta, Tesla and JPMorgan, New York prices for South African companies such as Gold Fields and Sasol, and today's most active shares, gainers and losers.</p>
     `,
   },
   {

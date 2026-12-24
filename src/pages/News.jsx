@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { C, SERIF, MONO, SANS } from "../theme";
-import { fetchLiveNews } from "../lib/marketaux";
+import { credit, loadHeadlines } from "../lib/headlines.js";
 import { fetchSubstackPosts, SUBSTACK_URL } from "../lib/substack.js";
 import { loadBlogList, longDate } from "../lib/blog.js";
 import Nav from "../components/Nav";
@@ -11,6 +11,7 @@ import PageMeta from "../components/PageMeta";
 const SUBSTACK_FRESH_DAYS = 60; // older posts don't belong on a news page
 
 const H2 = { fontFamily:SERIF, fontSize:22, fontWeight:700, color:C.ink, letterSpacing:"-.005em" };
+const MORE = { marginTop:20, fontFamily:SANS, fontSize:13, fontWeight:600, border:`1px solid ${C.rule}`, padding:"12px 28px", color:C.ink, background:C.paper };
 const META = { fontFamily:SANS, fontSize:12, color:C.muted };
 
 export default function NewsPage() {
@@ -21,10 +22,11 @@ export default function NewsPage() {
   const [ready, setReady] = useState(false);
   const [topic, setTopic] = useState("All");
   const [visible, setVisible] = useState(8);
+  const [allWire, setAllWire] = useState(false);
 
   useEffect(() => {
     Promise.allSettled([
-      fetchLiveNews(3).then(setWire),
+      loadHeadlines().then(setWire),
       loadBlogList().then(setOwn),
     ]).then(() => setReady(true));
     fetchSubstackPosts().then(all => setPosts(all.filter(p => Date.now() - new Date(p.date) < SUBSTACK_FRESH_DAYS * 86400000)));
@@ -37,7 +39,7 @@ export default function NewsPage() {
 
   return (
     <div style={{ background:C.bg }}>
-      <PageMeta title="News" description="Business headlines from the wires and our own plain-English articles on South African and global markets." path="/news" />
+      <PageMeta title="News" description="Business headlines from South African and global outlets, and our own plain-English articles on South African and global markets." path="/news" />
       <Nav/>
 
       <div className="mc-pad" style={{ background:C.paper, borderBottom:`2px solid ${C.ink}`, padding:"22px 28px 18px" }}>
@@ -52,12 +54,13 @@ export default function NewsPage() {
             {wire.length > 0 && (
               <div style={{ marginBottom:36 }}>
                 <h2 style={{ ...H2, borderBottom:`1px solid ${C.rule}`, paddingBottom:8 }}>Latest headlines</h2>
-                {wire.map(a => (
-                  <a key={a.id} href={a.url} target="_blank" rel="noopener noreferrer" style={{ display:"block", padding:"16px 0", borderBottom:`1px solid ${C.rule2}` }}>
+                {wire.slice(0, allWire ? 30 : 10).map(a => (
+                  <a key={a.url} href={a.url} target="_blank" rel="noopener noreferrer" style={{ display:"block", padding:"16px 0", borderBottom:`1px solid ${C.rule2}` }}>
                     <h3 style={{ fontFamily:SERIF, fontSize:18, fontWeight:600, color:C.ink, lineHeight:1.3, marginBottom:6 }}>{a.title}</h3>
-                    <div style={META}>{a.src} · {a.time}</div>
+                    <div style={META}>{credit(a)}{a.also.length > 0 && ` · also reported by ${a.also.join(" and ")}`}</div>
                   </a>
                 ))}
+                {!allWire && wire.length > 10 && <button onClick={() => setAllWire(true)} style={MORE}>Show more headlines</button>}
               </div>
             )}
 
@@ -95,7 +98,7 @@ export default function NewsPage() {
                   </Link>
                 ))}
                 {visible < shown.length && (
-                  <button onClick={() => setVisible(v => v + 8)} style={{ marginTop:20, fontFamily:SANS, fontSize:13, fontWeight:600, border:`1px solid ${C.rule}`, padding:"12px 28px", color:C.ink, background:C.paper }}>
+                  <button onClick={() => setVisible(v => v + 8)} style={MORE}>
                     Show more articles
                   </button>
                 )}
@@ -129,7 +132,7 @@ export default function NewsPage() {
           )}
         </div>
       </section>
-      <Footer note="Headlines via Marketaux · Crypto via CoinGecko" />
+      <Footer note="Headlines link to the original reports · Crypto via CoinGecko" />
     </div>
   );
 }

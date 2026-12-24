@@ -3,7 +3,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PageMeta from "../components/PageMeta";
 import TradingViewWidget from "../components/TradingViewWidget";
-import { US_SHARES } from "../lib/symbols.js";
+import { SA_IN_NEW_YORK, US_SHARES } from "../lib/symbols.js";
 
 // New York trades 09:30–16:00 local time. That is 15:30–22:00 in South Africa during US
 // summer time and 16:30–23:00 in winter, so work it out from today's New York clock.
@@ -40,9 +40,9 @@ export default function NYSEPage() {
 
         <div className="mc-collapse" style={{ display:"grid", gridTemplateColumns:"1.5fr 1fr", gap:28, alignItems:"start" }}>
           <div style={{ minWidth:0 }}>
-            <h2 style={{ fontFamily:SERIF, fontSize:"clamp(20px,2.5vw,26px)", fontWeight:700, color:C.ink, letterSpacing:"-.005em", marginBottom:12 }}>Biggest US shares</h2>
-            <TradingViewWidget kind="market-quotes" height={420}
-              config={{ symbolsGroups:[{ name:"US shares (US$)", symbols:US_SHARES }], showSymbolLogo:true }} />
+            <h2 style={{ fontFamily:SERIF, fontSize:"clamp(20px,2.5vw,26px)", fontWeight:700, color:C.ink, letterSpacing:"-.005em", marginBottom:12 }}>Share prices</h2>
+            <TradingViewWidget kind="market-quotes" height={640}
+              config={{ symbolsGroups:[{ name:"Biggest US shares (US$)", symbols:US_SHARES }, { name:"South African companies in New York (US$)", symbols:SA_IN_NEW_YORK }], showSymbolLogo:true }} />
           </div>
           <div style={{ minWidth:0 }}>
             <h2 style={{ fontFamily:SERIF, fontSize:"clamp(20px,2.5vw,26px)", fontWeight:700, color:C.ink, letterSpacing:"-.005em", marginBottom:12 }}>Today's movers</h2>
