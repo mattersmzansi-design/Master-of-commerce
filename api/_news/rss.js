@@ -63,17 +63,13 @@ function linkOf(block) {
 
 function unwrapCdata(s) { return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1"); }
 function stripHtml(s) { return s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+const NAMED = { lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…", amp: "&" };
 function decodeEntities(s) {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#8217;/g, "’")
-    .replace(/&#8220;/g, "“")
-    .replace(/&#8221;/g, "”")
-    .replace(/&nbsp;/g, " ");
+  return s.replace(/&amp;(?=#|[a-z]+;)/g, "&").replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|([a-z]+));/gi, (all, hex, dec, name) => {
+    if (name) return NAMED[name.toLowerCase()] ?? all;
+    const code = parseInt(hex || dec, hex ? 16 : 10);
+    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : all;
+  });
 }
 function safeDate(s) {
   const d = new Date(s);

@@ -1,15 +1,13 @@
 // TradingView symbols that are allowed on outside websites. JSE share prices (JSE:*)
 // and the official index symbols (SP:SPX) are not: their widgets show an error instead.
 
-export const HEADLINE_SYMBOLS = [
-  { proName:"FOREXCOM:SPXUSD",  title:"S&P 500" },
-  { proName:"FOREXCOM:NSXUSD",  title:"Nasdaq 100" },
-  { proName:"FX_IDC:USDZAR",    title:"USD / ZAR" },
-  { proName:"OANDA:XAUUSD",     title:"Gold" },
-  { proName:"TVC:UKOIL",        title:"Brent oil" },
-  { proName:"COINBASE:BTCUSD",  title:"Bitcoin" },
-  { proName:"COINBASE:ETHUSD",  title:"Ethereum" },
-];
+// The home page brief shows these when its own price feed has no answer.
+export const BRIEF_FALLBACK = {
+  zar:  { name:"FX_IDC:USDZAR",   displayName:"US dollar in rand" },
+  spx:  { name:"FOREXCOM:SPXUSD", displayName:"S&P 500" },
+  gold: { name:"OANDA:XAUUSD",    displayName:"Gold" },
+  oil:  { name:"TVC:UKOIL",       displayName:"Brent oil" },
+};
 
 export const US_SHARES = [
   { name:"NASDAQ:AAPL",  displayName:"Apple" },

@@ -12,7 +12,7 @@
 import { getDraft, markDraftStatus, markHotTopicStatus } from "./_news/db.js";
 import { verifyToken } from "./_news/email.js";
 
-const BLADE_SEO_IMPORT_URL = process.env.BLADE_SEO_IMPORT_URL || "https://mmm-blade-seo.vercel.app/articles/import";
+const BLADE_SEO_IMPORT_URL = process.env.BLADE_SEO_IMPORT_URL || "https://mmm-blade-seo.vercel.app/dashboard/articles/import";
 
 export default async function handler(req, res) {
   const u = new URL(req.url, "http://x");

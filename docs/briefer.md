@@ -17,8 +17,10 @@
 - **Socials + contact** — Instagram, X and Facebook icons in the footer + mobile burger menu, plus the `info@mzansimoneymatters.co.za` email as an orange button. Handles live in one file (`src/lib/socials.jsx`) so adding TikTok / LinkedIn / YouTube / WhatsApp later is a one-line edit.
 - **Real market data** — TradingView widgets for the S&P 500, Nasdaq 100, rand, gold, Brent oil, big US shares, US gainers and losers, and South African companies that trade in New York. No JSE share prices: TradingView doesn't allow them on other websites.
 - **Live crypto data** — CoinGecko powers the Crypto page — no key needed, generous free tier.
+- **JSE page** — `/jse` says whether the JSE is open (from the clock and SA public holidays), links to free Top 40, All Share and share prices, shows live rand and South African fund charts, and answers seven common searches with sources. The page and the HTML Google reads share one file (`src/lib/jseContent.js`).
 - **Economic Calendar** — Real upcoming releases for SA, the US, the eurozone, the UK, China and Japan, from TradingView.
-- **Home** — Latest article, live headlines, more articles, shares, what's coming up and crypto. No sample content anywhere: if a source is down, that section hides.
+- **Home: the morning brief** — The rand, S&P 500, gold, oil and bitcoin, each in one plain sentence built from the real price; three stories to know; guides; the rand's month; what's coming up. Prices come from Yahoo Finance (free but unofficial), then Twelve Data, then the European Central Bank for the rand. TradingView fills any gap.
+- **Headlines** — From Moneyweb, The Citizen, TechCentral, Bloomberg, MarketWatch and CoinDesk, linking to the original. Share tips, adverts and advice columns are left out, and a story two outlets carry shows once.
 - **Prediction Markets page** — `/predictions` renders live Polymarket odds on politics, crypto and business events. Server-side filters to those three categories with a keyword blocklist that keeps sports/celebrity/tasteless markets out. Each card shows the leading outcome as a colour-graded probability, the full YES/NO (or top-3 for multi-outcome) split, 24h volume, and a click-out to Polymarket. Same compliance framing as `/sectors` — educational-only banner + "market pricing" language, never "buy/sell". Fills the slot vacated by Soccer Betting.
 - **Analytics & Speed Insights** — Vercel Web Analytics + Speed Insights wired into the app root. Cookie-less, POPIA-friendly, no consent banner needed. Owner sees page views / top pages / referrers / real-world Core Web Vitals in the Vercel dashboard.
 - **Legal & Compliance page** — `/legal` covers the Financial Disclaimer (not a licensed FSP, data may be delayed/wrong, third-party embeds carry own terms), Terms of Use (permitted/prohibited use, IP, SA governing law), and Privacy Policy (POPIA-aligned — what we collect, what we don't, your rights). Footer's bottom row links to each section. Boilerplate-quality; owner should have a lawyer review before big paid-traffic push.
@@ -36,14 +38,12 @@
 - **Bundle size** — >500kb single JS chunk (build warns). Code-splitting per route will speed up first paint on 3G.
 - **Error tracking** — We have traffic analytics now (Vercel), but no error / crash tracking (Sentry-style). Not urgent while traffic is small.
 - **Lawyer review of /legal** — The legal page is a reasonable-standard template; a real SA attorney should review before any big paid-traffic push (~R1,500–R3,000 for 30 min).
-- **AI Analyst (off the site)** — The Anthropic API account had no credit on 24 December, so every request failed. `/analyst` redirects home. Files kept: `src/pages/Analyst.jsx`, `api/analyst.js`.
+- **AI Analyst (off the site)** — The Anthropic API account had no credit on 24 December, so every request failed. `/analyst` redirects home. Files kept: `src/pages/Analyst.jsx`, `api/analyst.js`. The endpoint is switched off too, so nobody can spend the credit: set `ANALYST_ENABLED=true` in Vercel to bring it back, and limit calls per visitor first.
 - **Sector Health (off the site)** — The weekly reports stopped on 31 August. `/sectors` redirects to `/jse`. Files kept: `src/pages/Sectors.jsx`, `api/sectors.js`.
-- **News robot** — Runs daily but can't draft without API credit. It also doesn't run the llm-council step yet.
-- **Headlines** — Marketaux gives 3 at a time and many aren't relevant to South Africans. The news robot's own feeds would give a better list.
+- **News robot** — Runs daily but can't draft without API credit. It refuses to run unless `CRON_SECRET` is set in Vercel. It also doesn't run the llm-council step yet.
 
 ## Next up (my picks)
 
 - **Distribution, not features** — Last traffic read was 33 visitors / 7 days with 82% bounce. SEO foundation is in; the site now needs *consumption*. Weekly Substack post + 2–3 promo clips per week (we've got the Playwright-rendered video pipeline) landing on Facebook & X will do more for growth than any new page.
 - **Strategy layer** — a lightweight "Ntokozo's rating" per JSE ticker (Watch / Avoid / etc + one-line reason), stored simply and displayed as a branded card next to the TradingView chart on each stock. Ties into Substack articles. This is the real editorial differentiation — the thing nobody else can copy.
-- **New home page** — Three layouts mocked up on 24 December (A morning brief, B front page, C market board). Waiting for a choice.
 - Deep-link search results to the exact item (article / ticker / event).
