@@ -25,9 +25,11 @@ const BRAND_DEFAULTS = {
   belowLineFillColorFalling: "rgba(242, 78, 1, 0.08)",
   scaleFontColor: "#5A727C",
   autosize: true,
+  width: "100%",
+  height: "100%",
 };
 
-export default function TradingViewWidget({ kind, config, height = 420 }) {
+export default function TradingViewWidget({ kind, config, height = 420, background = "#FFFFFF" }) {
   const container = useRef(null);
   const configKey = JSON.stringify(config);
 
@@ -53,8 +55,11 @@ export default function TradingViewWidget({ kind, config, height = 420 }) {
     return () => { node.innerHTML = ""; };
   }, [kind, configKey]);
 
+  // TradingView's script overwrites the height on its own container, so the real
+  // height has to live on an outer element it never touches.
   return (
-    <div className="tradingview-widget-container" ref={container}
-      style={{ height, width: "100%", background: "#FFFFFF", borderRadius: 12, overflow: "hidden" }} />
+    <div style={{ height, width:"100%", background, borderRadius: background === "#FFFFFF" ? 12 : 0, overflow:"hidden" }}>
+      <div className="tradingview-widget-container" ref={container} style={{ height:"100%", width:"100%" }} />
+    </div>
   );
 }

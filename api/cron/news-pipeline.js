@@ -1,11 +1,11 @@
 /* global process */
-// Vercel cron entry — runs every 2 hours (see vercel.json).
+// Vercel cron entry — runs once a day (see vercel.json).
 //
 // Pipeline:
-//   1. Fetch all 10 RSS feeds in parallel
+//   1. Fetch all RSS feeds in parallel
 //   2. Store new headlines in Supabase (dedup by url)
 //   3. Pull last-24h headlines, ask Claude Haiku to cluster them by topic
-//   4. For each cluster where ≥4 of the 10 sources covered the story AND
+//   4. For each cluster where ≥4 of the sources covered the story AND
 //      we haven't already acted on this topic → draft + email the owner
 //
 // Protected by CRON_SECRET: Vercel's cron trigger sends it in the header,

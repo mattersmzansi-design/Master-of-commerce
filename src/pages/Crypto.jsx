@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { C, SERIF, MONO, SANS } from "../theme";
 import Nav from "../components/Nav";
@@ -24,23 +23,8 @@ function compactNum(n) {
 }
 function pct(n) { return n == null ? "—" : `${n>=0?"+":""}${n.toFixed(2)}%`; }
 function fmtDate(d) { return d ? new Date(d).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}) : "—"; }
-function genSpark(start,end,pts=40){ return Array.from({length:pts},(_,i)=>{ const t=i/(pts-1); return Math.max(0,start+(end-start)*t+Math.sin(i*1.7)*0.012*start); }); }
 
 const chgColor = n => n >= 0 ? C.green : C.red;
-
-// ─── mock fallback ───────────────────────────────────────────────────────────
-export const MOCK = [
-  { id:"bitcoin",  symbol:"btc", name:"Bitcoin",  image:"https://assets.coingecko.com/coins/images/1/large/bitcoin.png",   current_price:74842, market_cap:1470000000000, market_cap_rank:1, total_volume:32000000000, high_24h:75600, low_24h:73100, price_change_percentage_24h:2.14, circulating_supply:19780000, max_supply:21000000, ath:108200, ath_change_percentage:-30.8, ath_date:"2025-01-20T00:00:00.000Z", atl:67.81, atl_change_percentage:110200, atl_date:"2013-07-06T00:00:00.000Z", sparkline_in_7d:{price:genSpark(71500,74842,168)} },
-  { id:"ethereum", symbol:"eth", name:"Ethereum", image:"https://assets.coingecko.com/coins/images/279/large/ethereum.png", current_price:3521,  market_cap:423000000000, market_cap_rank:2, total_volume:18000000000, high_24h:3580, low_24h:3440, price_change_percentage_24h:1.76, circulating_supply:120280000, max_supply:null, ath:4878, ath_change_percentage:-27.8, ath_date:"2021-11-10T00:00:00.000Z", atl:0.43, atl_change_percentage:818000, atl_date:"2015-10-20T00:00:00.000Z", sparkline_in_7d:{price:genSpark(3400,3521,168)} },
-  { id:"solana",   symbol:"sol", name:"Solana",   image:"https://assets.coingecko.com/coins/images/4128/large/solana.png", current_price:182.4, market_cap:86000000000,  market_cap_rank:5, total_volume:3800000000,  high_24h:188.2,low_24h:176.5, price_change_percentage_24h:3.45, circulating_supply:471000000, max_supply:null, ath:294, ath_change_percentage:-37.9, ath_date:"2024-11-23T00:00:00.000Z", atl:0.50, atl_change_percentage:36380, atl_date:"2020-05-11T00:00:00.000Z", sparkline_in_7d:{price:genSpark(168,182.4,168)} },
-  { id:"binancecoin",symbol:"bnb",name:"BNB",    image:"https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png",current_price:612, market_cap:88000000000,  market_cap_rank:4, total_volume:1900000000,  high_24h:618, low_24h:598, price_change_percentage_24h:-0.62, circulating_supply:143700000, max_supply:200000000, ath:793, ath_change_percentage:-22.8, ath_date:"2024-06-05T00:00:00.000Z", atl:0.096, atl_change_percentage:637400, atl_date:"2017-10-19T00:00:00.000Z", sparkline_in_7d:{price:genSpark(620,612,168)} },
-  { id:"ripple",   symbol:"xrp", name:"XRP",     image:"https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png",current_price:2.18,market_cap:126000000000,market_cap_rank:6,total_volume:4200000000,high_24h:2.24,low_24h:2.09,price_change_percentage_24h:-1.34,circulating_supply:57800000000,max_supply:100000000000,ath:3.40,ath_change_percentage:-35.9,ath_date:"2025-01-16T00:00:00.000Z",atl:0.0028,atl_change_percentage:77700,atl_date:"2014-05-22T00:00:00.000Z",sparkline_in_7d:{price:genSpark(2.25,2.18,168)} },
-  { id:"cardano",  symbol:"ada", name:"Cardano", image:"https://assets.coingecko.com/coins/images/975/large/cardano.png", current_price:0.72, market_cap:25800000000,  market_cap_rank:8, total_volume:780000000,   high_24h:0.745,low_24h:0.698,price_change_percentage_24h:-2.18,circulating_supply:35900000000,max_supply:45000000000,ath:3.10,ath_change_percentage:-76.8,ath_date:"2021-09-02T00:00:00.000Z",atl:0.017,atl_change_percentage:4135,atl_date:"2020-03-13T00:00:00.000Z",sparkline_in_7d:{price:genSpark(0.74,0.72,168)} },
-  { id:"dogecoin", symbol:"doge",name:"Dogecoin",image:"https://assets.coingecko.com/coins/images/5/large/dogecoin.png", current_price:0.198,market_cap:29200000000,  market_cap_rank:9, total_volume:1400000000,  high_24h:0.206,low_24h:0.189,price_change_percentage_24h:4.02,circulating_supply:147500000000,max_supply:null,ath:0.732,ath_change_percentage:-72.9,ath_date:"2021-05-08T00:00:00.000Z",atl:0.00008685,atl_change_percentage:226900,atl_date:"2015-05-06T00:00:00.000Z",sparkline_in_7d:{price:genSpark(0.19,0.198,168)} },
-  { id:"tron",     symbol:"trx", name:"TRON",    image:"https://assets.coingecko.com/coins/images/1094/large/tron-logo.png",current_price:0.268,market_cap:25600000000, market_cap_rank:10,total_volume:620000000,   high_24h:0.272,low_24h:0.262,price_change_percentage_24h:0.84,circulating_supply:95400000000,max_supply:null,ath:0.300,ath_change_percentage:-10.7,ath_date:"2024-12-08T00:00:00.000Z",atl:0.0017,atl_change_percentage:15670,atl_date:"2017-11-12T00:00:00.000Z",sparkline_in_7d:{price:genSpark(0.265,0.268,168)} },
-  { id:"tether",   symbol:"usdt",name:"Tether",  image:"https://assets.coingecko.com/coins/images/325/large/Tether.png",  current_price:1.00, market_cap:118000000000, market_cap_rank:3, total_volume:52000000000, high_24h:1.001,low_24h:0.999,price_change_percentage_24h:0.01,circulating_supply:118000000000,max_supply:null,ath:1.32,ath_change_percentage:-24.2,ath_date:"2018-07-24T00:00:00.000Z",atl:0.57,atl_change_percentage:75.4,atl_date:"2015-03-02T00:00:00.000Z",sparkline_in_7d:{price:genSpark(1,1,168)} },
-  { id:"usd-coin", symbol:"usdc",name:"USD Coin",image:"https://assets.coingecko.com/coins/images/6319/large/usdc.png",   current_price:1.00, market_cap:42000000000,  market_cap_rank:7, total_volume:6100000000,  high_24h:1.001,low_24h:0.999,price_change_percentage_24h:0.0,circulating_supply:42000000000,max_supply:null,ath:1.17,ath_change_percentage:-14.5,ath_date:"2019-05-08T00:00:00.000Z",atl:0.88,atl_change_percentage:13.6,atl_date:"2023-03-11T00:00:00.000Z",sparkline_in_7d:{price:genSpark(1,1,168)} },
-];
 
 const LIST_OPTIONS = {
   market_cap:  { label:"By Market Cap",           category:null, metric:"market_cap" },
@@ -66,18 +50,24 @@ function ChartTip({ active, payload }) {
   return <div style={{background:C.paper,border:`1px solid ${C.rule}`,padding:"6px 10px",fontFamily:MONO,fontSize:12,color:C.ink}}>{formatPrice(payload[0].value)}</div>;
 }
 
+const WATCH_KEY = "mmm-crypto-watchlist";
+function loadWatchlist() {
+  try { return new Set(JSON.parse(localStorage.getItem(WATCH_KEY)) || []); } catch { return new Set(); }
+}
+
 // ─── main page ──────────────────────────────────────────────────────────────
 export default function CryptoPage() {
   const [coins,  setCoins]      = useState([]);
   const [global, setGlobal]     = useState(null);
   const [loading,setLoading]    = useState(true);
+  const [failed, setFailed]     = useState(false);
   const [lastUp, setLastUp]     = useState(null);
   const [tick,   setTick]       = useState(Date.now());
   const [search, setSearch]     = useState("");
   const [listBy, setListBy]     = useState("market_cap");
   const [sortDir,setSortDir]    = useState("desc");
   const [visible,setVisible]    = useState(10);
-  const [watchlist,setWatchlist]= useState(new Set());
+  const [watchlist,setWatchlist]= useState(loadWatchlist);
   const [watchOnly,setWatchOnly]= useState(false);
   const [catCache,setCatCache]  = useState({});
   const [catLoad, setCatLoad]   = useState(false);
@@ -85,18 +75,8 @@ export default function CryptoPage() {
   const [range,   setRange]     = useState("7D");
   const [rdCache, setRdCache]   = useState({});
   const [rdLoad,  setRdLoad]    = useState(false);
-  const navigate = useNavigate();
 
-  // Clicking any coin row (top-movers grid or main table) now takes the reader
-  // straight to a full AI Analyst breakdown for that coin. Replaces the old
-  // side-panel modal, which readers were reporting as "unopenable" — probably
-  // because the modal expected desktop-sized viewport behaviour that phone
-  // browsers didn't render reliably. Sending them to /analyst is both a fix
-  // and an upgrade: they get the full company/bull/bear/chart page instead of
-  // a cramped side panel.
-  function openCoin(c) {
-    navigate(`/analyst?symbol=${encodeURIComponent(c.symbol.toUpperCase())}`);
-  }
+  const openCoin = (c) => { setSelected(c.id); setRange("7D"); };
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -107,12 +87,14 @@ export default function CryptoPage() {
       ]);
       const mJson=await mRes.json(), gJson=await gRes.json();
       if (Array.isArray(mJson)&&mJson.length) setCoins(mJson);
-      else setCoins(p=>p.length?p:MOCK);
+      else throw new Error("no prices");
       if (gJson?.data) setGlobal(gJson.data);
-    } catch { setCoins(p=>p.length?p:MOCK); }
-    setLastUp(Date.now()); setLoading(false);
+      setLastUp(Date.now()); setFailed(false);
+    } catch { setFailed(true); }
+    setLoading(false);
   },[]);
 
+  useEffect(()=>{ try { localStorage.setItem(WATCH_KEY, JSON.stringify([...watchlist])); } catch { /* storage blocked: list lasts for this visit */ } },[watchlist]);
   useEffect(()=>{ fetchData(); const id=setInterval(fetchData,45000); return ()=>clearInterval(id); },[fetchData]);
   useEffect(()=>{ const id=setInterval(()=>setTick(Date.now()),1000); return ()=>clearInterval(id); },[]);
   useEffect(()=>{ document.body.style.overflow=selected?"hidden":""; return ()=>{document.body.style.overflow=""}; },[selected]);
@@ -149,7 +131,7 @@ export default function CryptoPage() {
     return [...base].sort((a,b)=>{ const ak=a[opt.metric]??-Infinity, bk=b[opt.metric]??-Infinity; return sortDir==="asc"?ak-bk:bk-ak; });
   },[coins,catCache,listBy,watchOnly,watchlist,search,sortDir]);
 
-  const allCoins = useMemo(()=>[...coins,...Object.values(catCache).flat(),...MOCK],[coins,catCache]);
+  const allCoins = useMemo(()=>[...coins,...Object.values(catCache).flat()],[coins,catCache]);
   const sel = selected ? allCoins.find(c=>c.id===selected) : null;
 
   const gainers = useMemo(()=>[...coins].sort((a,b)=>(b.price_change_percentage_24h??-999)-(a.price_change_percentage_24h??-999)).slice(0,3),[coins]);
@@ -182,8 +164,8 @@ export default function CryptoPage() {
             <div>
               <h1 style={{fontFamily:SERIF,fontSize:"clamp(24px,3.5vw,38px)",fontWeight:700,color:C.ink,letterSpacing:"-.01em"}}>Cryptocurrency Markets</h1>
               <div style={{display:"flex",alignItems:"center",gap:10,marginTop:6}}>
-                <span style={{width:6,height:6,borderRadius:"50%",background:C.green,display:"inline-block",animation:"pulse 2s infinite"}}/>
-                <span style={{fontFamily:MONO,fontSize:10,color:C.muted}}>Live via CoinGecko{secs!=null?` · Updated ${secs}s ago`:""}</span>
+                <span style={{width:6,height:6,borderRadius:"50%",background:failed?C.red:C.green,display:"inline-block",animation:failed?"none":"pulse 2s infinite"}}/>
+                <span style={{fontFamily:MONO,fontSize:10,color:C.muted}}>{failed ? "CoinGecko isn't responding. Retrying every 45 seconds." : `Live via CoinGecko${secs!=null?` · Updated ${secs}s ago`:""}`}</span>
                 <button onClick={fetchData} disabled={loading} style={{fontFamily:SANS,fontSize:11,fontWeight:600,color:C.blue,opacity:loading?.5:1}}>↻ Refresh</button>
               </div>
             </div>
@@ -323,7 +305,7 @@ export default function CryptoPage() {
               })}
             </tbody>
           </table>
-          {filtered.length===0&&<div style={{textAlign:"center",padding:40,fontFamily:MONO,fontSize:13,color:C.muted}}>No coins match your filter.</div>}
+          {filtered.length===0&&<div style={{textAlign:"center",padding:40,fontFamily:MONO,fontSize:13,color:C.muted}}>{coins.length ? "No coins match your filter." : failed ? "Prices can't load right now. They'll appear here as soon as CoinGecko responds." : "Loading prices…"}</div>}
         </div>
         {visible<filtered.length&&(
           <div style={{textAlign:"center",marginTop:18}}>
@@ -390,7 +372,7 @@ export default function CryptoPage() {
                 ["24H High",formatPrice(sel.high_24h)],
                 ["24H Low",formatPrice(sel.low_24h)],
                 ["Circulating Supply",sel.circulating_supply?`${(sel.circulating_supply/1e6).toFixed(2)}M ${sel.symbol.toUpperCase()}`:"—"],
-                ["Max Supply",sel.max_supply?`${(sel.max_supply/1e6).toFixed(2)}M ${sel.symbol.toUpperCase()}`:"No cap"],
+                ["Max Supply",sel.max_supply?`${(sel.max_supply/1e6).toFixed(2)}M ${sel.symbol.toUpperCase()}`:"Not listed"],
               ].map(([l,v])=>(
                 <div key={l} style={{background:C.paper,padding:"12px 14px"}}>
                   <div style={{fontFamily:MONO,fontSize:9,color:C.muted,textTransform:"uppercase",letterSpacing:".06em",marginBottom:4}}>{l}</div>

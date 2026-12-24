@@ -1,13 +1,12 @@
-// The 10 feeds the news pipeline watches. Edit this list to swap sources —
+// The feeds the news pipeline watches. Edit this list to swap sources —
 // the pipeline reads from here on every run, no other change needed.
 //
 // To add/remove: keep the shape {slug, name, url}. slug is a short lowercase
 // identifier used in the DB (stays stable forever); name is what we show in
 // the email / article attribution; url is the RSS feed.
 //
-// All 10 below were verified reachable (HTTP 200) with a browser UA. If a
-// source starts returning 403 on Vercel, check robots.txt first — a 403
-// usually means they've started rate-limiting or blocking this origin.
+// All 9 below answered our own named user agent on 24 December 2026. If one starts
+// returning 403 it is refusing automated reading: remove it and pick another source.
 
 export const SOURCES = [
   // ── SA finance & business (3) ────────────────────────────────────────────
@@ -15,8 +14,7 @@ export const SOURCES = [
   { slug: "citizen",       name: "The Citizen",       url: "https://citizen.co.za/feed/" },
   { slug: "techcentral",   name: "TechCentral SA",    url: "https://techcentral.co.za/feed/" },
 
-  // ── Global markets & business (5) ────────────────────────────────────────
-  { slug: "ftafrica",      name: "FT · Africa",       url: "https://www.ft.com/africa?format=rss" },
+  // ── Global markets & business (4) ────────────────────────────────────────
   { slug: "bloomberg",     name: "Bloomberg Markets", url: "https://feeds.bloomberg.com/markets/news.rss" },
   { slug: "marketwatch",   name: "MarketWatch",       url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" },
   { slug: "investing",     name: "Investing.com",     url: "https://www.investing.com/rss/news.rss" },

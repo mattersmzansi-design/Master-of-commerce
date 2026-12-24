@@ -198,6 +198,7 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     res.setHeader("Cache-Control", "s-maxage=60");
-    res.status(502).json({ error: err.message });
+    console.error("analyst:", err.message);
+    res.status(502).json({ error: "Analysis isn't available right now." });
   }
 }
