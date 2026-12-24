@@ -15,6 +15,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { META as JSE_META } from './src/lib/jseContent.js';
+import { jseMarkup } from './src/lib/jseMarkup.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, 'dist');
@@ -118,26 +120,9 @@ const ROUTES = [
   },
   {
     path: '/jse',
-    title: "JSE Stocks — Mzansi Money Matters",
-    description: "Live JSE prices, All Share index chart and top Johannesburg Stock Exchange tickers — Naspers, Prosus, MTN, Standard Bank, Anglo American, Shoprite and more.",
-    preview: `
-      <h1>JSE — Johannesburg Stock Exchange</h1>
-      <p><strong>Live JSE All Share index chart, top-10 ticker tape and the biggest Johannesburg Stock Exchange stocks</strong> at a glance. Price, chart, and recent news for every major South African listed company.</p>
-      <h2>Tracked tickers</h2>
-      <ul>
-        <li><strong>JSE:J203</strong> — JSE All Share Index</li>
-        <li><strong>NPN</strong> — Naspers</li>
-        <li><strong>PRX</strong> — Prosus</li>
-        <li><strong>MTN</strong> — MTN Group</li>
-        <li><strong>SBK</strong> — Standard Bank</li>
-        <li><strong>FSR</strong> — FirstRand</li>
-        <li><strong>AGL</strong> — Anglo American</li>
-        <li><strong>GLN</strong> — Glencore</li>
-        <li><strong>SHP</strong> — Shoprite</li>
-        <li><strong>BHP</strong> — BHP Group</li>
-      </ul>
-      <p>Powered by TradingView widgets with real-time Johannesburg Stock Exchange data. Click any ticker for the AI Analyst's full breakdown.</p>
-    `,
+    title: `${JSE_META.title} · Mzansi Money Matters`,
+    description: JSE_META.description,
+    preview: jseMarkup(),
   },
   {
     path: '/nyse',

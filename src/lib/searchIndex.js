@@ -14,7 +14,7 @@ import { EVENTS }       from "../pages/Calendar.jsx";
 const PAGES = [
   { title:"Home",              subtitle:"Today's brief — markets, news, sport",   path:"/",         kind:"Page" },
   { title:"Business News",     subtitle:"Latest South African & global finance",  path:"/news",     kind:"Page" },
-  { title:"JSE",               subtitle:"Johannesburg Stock Exchange — live prices",  path:"/jse",     kind:"Page" },
+  { title:"JSE",               subtitle:"Is the market open, Top 40, share prices and answers",  path:"/jse",     kind:"Page" },
   { title:"Sector Health",     subtitle:"Weekly commentary on JSE-listed sectors",     path:"/sectors", kind:"Page" },
   { title:"Prediction Markets",subtitle:"Live Polymarket odds on politics, crypto & economics", path:"/predictions", kind:"Page" },
   { title:"AI Analyst",        subtitle:"Type any ticker and get a plain-English AI analysis with live data", path:"/analyst", kind:"Page" },
